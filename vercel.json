@@ -1,0 +1,45 @@
+{
+  "buildCommand": "pnpm run build",
+  "devCommand": "pnpm run dev",
+  "installCommand": "pnpm install",
+  "framework": "nextjs",
+  "regions": ["fra1"],
+  "env": {
+    "NEXT_PUBLIC_ENVIRONMENT": "production",
+    "NEXT_PUBLIC_API_VERSION": "v1",
+    "NEXT_PUBLIC_TOKEN_EXPIRY": "3600",
+    "NEXT_PUBLIC_REFRESH_TOKEN_EXPIRY": "604800",
+    "NEXT_PUBLIC_POLLING_INTERVAL": "10000",
+    "NEXT_PUBLIC_LOCATION_UPDATE_INTERVAL": "5000",
+    "NEXT_PUBLIC_ENABLE_ANALYTICS": "true",
+    "NEXT_PUBLIC_ENABLE_ERROR_TRACKING": "true",
+    "NEXT_PUBLIC_ENABLE_REALTIME_TRACKING": "true",
+    "NEXT_PUBLIC_ENABLE_ROUTE_OPTIMIZATION": "true",
+    "NEXT_PUBLIC_ENABLE_MAINTENANCE_ALERTS": "true",
+    "NEXT_PUBLIC_ENABLE_QUERY_DEVTOOLS": "false",
+    "NEXT_PUBLIC_ENABLE_API_LOGGING": "false"
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Credentials",
+          "value": "true"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,DELETE,PATCH,POST,PUT,OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      ]
+    }
+  ]
+}
