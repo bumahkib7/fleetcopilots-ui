@@ -390,3 +390,151 @@ export function PrintIcon({ className, width = 32, height = 32 }: IconProps) {
     />
   );
 }
+
+export function MoneyIcon({ className, width = 32, height = 32 }: IconProps) {
+  // Using coin-multiple icon as money representation
+  return (
+    <Image
+      src="/assets/icons/fluent-color/coin-multiple-20.svg"
+      alt="Money"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function CalendarClockIcon({ className, width = 32, height = 32 }: IconProps) {
+  // Using calendar icon for calendar-clock (clock variant not available)
+  return (
+    <Image
+      src="/assets/icons/fluent-color/calendar-32.svg"
+      alt="Calendar Clock"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function TagIcon({ className, width = 32, height = 32 }: IconProps) {
+  // Using document icon as tag alternative (tag icon not available)
+  return (
+    <Image
+      src="/assets/icons/fluent-color/document-32.svg"
+      alt="Tag"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+// Additional icons for masterdata sections
+export function GridIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/grid-32.svg"
+      alt="Grid"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function RouteIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/location-32.svg"
+      alt="Route"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function ListIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/clipboard-32.svg"
+      alt="List"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function ServiceIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/settings-32.svg"
+      alt="Service"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function MapIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/location-32.svg"
+      alt="Map"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function ContactIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/person-32.svg"
+      alt="Contact"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function PriceTagIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/coin-multiple-20.svg"
+      alt="Price Tag"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function WarehouseIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/building-32.svg"
+      alt="Warehouse"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}
+
+export function CalculatorIcon({ className, width = 32, height = 32 }: IconProps) {
+  return (
+    <Image
+      src="/assets/icons/fluent-color/calculator-32.svg"
+      alt="Calculator"
+      width={width}
+      height={height}
+      className={className}
+    />
+  );
+}

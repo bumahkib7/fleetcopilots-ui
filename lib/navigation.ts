@@ -30,8 +30,10 @@ import {
   OrganizationIcon,
   PeopleIcon,
   BoxIcon,
+  MoneyIcon,
+  CalendarClockIcon,
+  TagIcon,
 } from "@/components/icons/fluent-color-icons";
-import { TagFilled, CalendarClockFilled, MoneyFilled } from "@fluentui/react-icons";
 
 export interface BusinessActionChild {
   title: string;
@@ -129,19 +131,19 @@ export const businessGoals: BusinessGoal[] = [
         title: "Rate Cards",
         translationKey: "nav.actions.rateCards",
         href: "/dashboard/masterdata/rate-cards",
-        icon: MoneyFilled,
+        icon: MoneyIcon,
       },
       {
         title: "Operating Hours",
         translationKey: "nav.actions.operatingHours",
         href: "/dashboard/masterdata/operating-hours",
-        icon: CalendarClockFilled,
+        icon: CalendarClockIcon,
       },
       {
         title: "Product Catalog",
         translationKey: "nav.actions.productCatalog",
         href: "/dashboard/masterdata/product-catalog",
-        icon: TagFilled,
+        icon: TagIcon,
       },
     ],
   },

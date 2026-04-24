@@ -60,12 +60,19 @@ export function DashboardSidebar() {
   }, [pathname]);
 
   const [openActions, setOpenActions] = React.useState<string[]>([]);
+  const [openGroups, setOpenGroups] = React.useState<string[]>(["business-partners", "fleet-management", "operations", "catalog"]);
 
   const selectedGoal = businessGoals.find(g => g.id === selectedGoalId) || businessGoals[0];
 
   const toggleAction = (title: string) => {
     setOpenActions((prev) =>
       prev.includes(title) ? prev.filter((item) => item !== title) : [...prev, title]
+    );
+  };
+
+  const toggleGroup = (groupId: string) => {
+    setOpenGroups((prev) =>
+      prev.includes(groupId) ? prev.filter((id) => id !== groupId) : [...prev, groupId]
     );
   };
 
@@ -108,59 +115,257 @@ export function DashboardSidebar() {
           </div>
           <SidebarGroupContent>
             <SidebarMenu>
-              {selectedGoal.actions.map((action) => {
-                const hasChildren = action.children && action.children.length > 0;
-                const isOpen = openActions.includes(action.title);
-                const isActive = pathname === `/${locale}${action.href}` || pathname.startsWith(`/${locale}${action.href}/`);
-
-                return (
-                  <SidebarMenuItem key={action.title} className="px-1 mb-0.5">
-                    {hasChildren ? (
-                      <>
-                        <SidebarMenuButton
-                          onClick={() => toggleAction(action.title)}
-                          isActive={isActive}
-                          className="w-full justify-between hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200"
-                        >
-                          <div className="flex items-center gap-3">
-                            <action.icon className={`size-5 ${isActive ? 'text-primary' : 'text-muted-foreground/70'}`} />
-                            <span className="font-semibold text-sm">{t(action.translationKey)}</span>
-                          </div>
-                          <ChevronDown className={`size-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
-                        </SidebarMenuButton>
-                        {isOpen && (
-                          <SidebarMenuSub className="ml-5 mt-1 border-l-2 border-sidebar-border/30 pl-3 gap-0.5">
-                            {action.children!.map((child) => (
-                              <SidebarMenuSubItem key={child.href}>
-                                <SidebarMenuSubButton
-                                  asChild
-                                  isActive={pathname === `/${locale}${child.href}`}
-                                  className="text-[13px] py-2 h-9 font-medium"
+              {selectedGoalId === 'masterdata' ? (
+                // Organized Masterdata Groups
+                <>
+                  {/* Business Partners Group */}
+                  <div className="mb-4">
+                    <div
+                      onClick={() => toggleGroup('business-partners')}
+                      className="px-4 py-1.5 mb-1 flex items-center justify-between cursor-pointer group hover:bg-sidebar-accent/30 rounded-md transition-all duration-200"
+                    >
+                      <span className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.15em]">
+                        Business Partners
+                      </span>
+                      <ChevronDown className={`size-3.5 text-muted-foreground/50 transition-transform duration-300 ${openGroups.includes('business-partners') ? "rotate-180" : ""}`} />
+                    </div>
+                    {openGroups.includes('business-partners') && (
+                      <div className="space-y-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-300">
+                        {selectedGoal.actions.filter(a => ['Business Partners'].includes(a.title)).map((action) => (
+                          <SidebarMenuItem key={action.title} className="px-1">
+                            {action.children ? (
+                              <>
+                                <SidebarMenuButton
+                                  onClick={() => toggleAction(action.title)}
+                                  isActive={pathname === `/${locale}${action.href}` || pathname.startsWith(`/${locale}${action.href}/`)}
+                                  className="w-full justify-between hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
                                 >
-                                  <Link href={`/${locale}${child.href}`}>
-                                    {t(child.translationKey)}
-                                  </Link>
-                                </SidebarMenuSubButton>
-                              </SidebarMenuSubItem>
-                            ))}
-                          </SidebarMenuSub>
-                        )}
-                      </>
-                    ) : (
-                      <SidebarMenuButton
-                        asChild
-                        isActive={isActive}
-                        className="hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200"
-                      >
-                        <Link href={`/${locale}${action.href}`} className="flex items-center gap-3">
-                          <action.icon className={`size-5 ${isActive ? 'text-primary' : 'text-muted-foreground/70'}`} />
-                          <span className="font-semibold text-sm">{t(action.translationKey)}</span>
-                        </Link>
-                      </SidebarMenuButton>
+                                  <div className="flex items-center gap-3">
+                                    <action.icon className="size-5" width={20} height={20} />
+                                    <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                                  </div>
+                                  <ChevronDown className={`size-4 transition-transform duration-300 ${openActions.includes(action.title) ? "rotate-180" : ""}`} />
+                                </SidebarMenuButton>
+                                {openActions.includes(action.title) && (
+                                  <SidebarMenuSub className="ml-5 mt-1 border-l-2 border-sidebar-border/30 pl-3 gap-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-200">
+                                    {action.children.map((child) => (
+                                      <SidebarMenuSubItem key={child.href}>
+                                        <SidebarMenuSubButton
+                                          asChild
+                                          isActive={pathname === `/${locale}${child.href}`}
+                                          className="text-[13px] py-2 h-9 font-medium hover:bg-sidebar-accent/50 rounded-md transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-semibold"
+                                        >
+                                          <Link href={`/${locale}${child.href}`}>
+                                            {t(child.translationKey)}
+                                          </Link>
+                                        </SidebarMenuSubButton>
+                                      </SidebarMenuSubItem>
+                                    ))}
+                                  </SidebarMenuSub>
+                                )}
+                              </>
+                            ) : (
+                              <SidebarMenuButton
+                                asChild
+                                isActive={pathname === `/${locale}${action.href}`}
+                                className="hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                              >
+                                <Link href={`/${locale}${action.href}`} className="flex items-center gap-3">
+                                  <action.icon className="size-5" width={20} height={20} />
+                                  <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                                </Link>
+                              </SidebarMenuButton>
+                            )}
+                          </SidebarMenuItem>
+                        ))}
+                      </div>
                     )}
-                  </SidebarMenuItem>
-                );
-              })}
+                  </div>
+
+                  {/* Fleet Management Group */}
+                  <div className="mb-4">
+                    <div
+                      onClick={() => toggleGroup('fleet-management')}
+                      className="px-4 py-1.5 mb-1 flex items-center justify-between cursor-pointer group hover:bg-sidebar-accent/30 rounded-md transition-all duration-200"
+                    >
+                      <span className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.15em]">
+                        Fleet Management
+                      </span>
+                      <ChevronDown className={`size-3.5 text-muted-foreground/50 transition-transform duration-300 ${openGroups.includes('fleet-management') ? "rotate-180" : ""}`} />
+                    </div>
+                    {openGroups.includes('fleet-management') && (
+                      <div className="space-y-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-300">
+                        {selectedGoal.actions.filter(a => ['Drivers', 'Vehicles', 'Equipment'].includes(a.title)).map((action) => (
+                          <SidebarMenuItem key={action.title} className="px-1">
+                            {action.children ? (
+                              <>
+                                <SidebarMenuButton
+                                  onClick={() => toggleAction(action.title)}
+                                  isActive={pathname === `/${locale}${action.href}` || pathname.startsWith(`/${locale}${action.href}/`)}
+                                  className="w-full justify-between hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                                >
+                                  <div className="flex items-center gap-3">
+                                    <action.icon className="size-5" width={20} height={20} />
+                                    <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                                  </div>
+                                  <ChevronDown className={`size-4 transition-transform duration-300 ${openActions.includes(action.title) ? "rotate-180" : ""}`} />
+                                </SidebarMenuButton>
+                                {openActions.includes(action.title) && (
+                                  <SidebarMenuSub className="ml-5 mt-1 border-l-2 border-sidebar-border/30 pl-3 gap-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-200">
+                                    {action.children.map((child) => (
+                                      <SidebarMenuSubItem key={child.href}>
+                                        <SidebarMenuSubButton
+                                          asChild
+                                          isActive={pathname === `/${locale}${child.href}`}
+                                          className="text-[13px] py-2 h-9 font-medium hover:bg-sidebar-accent/50 rounded-md transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-semibold"
+                                        >
+                                          <Link href={`/${locale}${child.href}`}>
+                                            {t(child.translationKey)}
+                                          </Link>
+                                        </SidebarMenuSubButton>
+                                      </SidebarMenuSubItem>
+                                    ))}
+                                  </SidebarMenuSub>
+                                )}
+                              </>
+                            ) : (
+                              <SidebarMenuButton
+                                asChild
+                                isActive={pathname === `/${locale}${action.href}`}
+                                className="hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                              >
+                                <Link href={`/${locale}${action.href}`} className="flex items-center gap-3">
+                                  <action.icon className="size-5" width={20} height={20} />
+                                  <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                                </Link>
+                              </SidebarMenuButton>
+                            )}
+                          </SidebarMenuItem>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Operations Group */}
+                  <div className="mb-4">
+                    <div
+                      onClick={() => toggleGroup('operations')}
+                      className="px-4 py-1.5 mb-1 flex items-center justify-between cursor-pointer group hover:bg-sidebar-accent/30 rounded-md transition-all duration-200"
+                    >
+                      <span className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.15em]">
+                        Operations
+                      </span>
+                      <ChevronDown className={`size-3.5 text-muted-foreground/50 transition-transform duration-300 ${openGroups.includes('operations') ? "rotate-180" : ""}`} />
+                    </div>
+                    {openGroups.includes('operations') && (
+                      <div className="space-y-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-300">
+                        {selectedGoal.actions.filter(a => ['Locations', 'Operating Hours'].includes(a.title)).map((action) => (
+                          <SidebarMenuItem key={action.title} className="px-1">
+                            <SidebarMenuButton
+                              asChild
+                              isActive={pathname === `/${locale}${action.href}`}
+                              className="hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                            >
+                              <Link href={`/${locale}${action.href}`} className="flex items-center gap-3">
+                                <action.icon className="size-5" width={20} height={20} />
+                                <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                              </Link>
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Catalog Group */}
+                  <div className="mb-2">
+                    <div
+                      onClick={() => toggleGroup('catalog')}
+                      className="px-4 py-1.5 mb-1 flex items-center justify-between cursor-pointer group hover:bg-sidebar-accent/30 rounded-md transition-all duration-200"
+                    >
+                      <span className="text-[10px] font-bold text-muted-foreground/60 uppercase tracking-[0.15em]">
+                        Catalog
+                      </span>
+                      <ChevronDown className={`size-3.5 text-muted-foreground/50 transition-transform duration-300 ${openGroups.includes('catalog') ? "rotate-180" : ""}`} />
+                    </div>
+                    {openGroups.includes('catalog') && (
+                      <div className="space-y-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-300">
+                        {selectedGoal.actions.filter(a => ['Product Catalog', 'Rate Cards'].includes(a.title)).map((action) => (
+                          <SidebarMenuItem key={action.title} className="px-1">
+                            <SidebarMenuButton
+                              asChild
+                              isActive={pathname === `/${locale}${action.href}`}
+                              className="hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                            >
+                              <Link href={`/${locale}${action.href}`} className="flex items-center gap-3">
+                                <action.icon className="size-5" width={20} height={20} />
+                                <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                              </Link>
+                            </SidebarMenuButton>
+                          </SidebarMenuItem>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </>
+              ) : (
+                // Default rendering for other sections
+                <>
+                  {selectedGoal.actions.map((action) => {
+                    const hasChildren = action.children && action.children.length > 0;
+                    const isOpen = openActions.includes(action.title);
+                    const isActive = pathname === `/${locale}${action.href}` || pathname.startsWith(`/${locale}${action.href}/`);
+
+                    return (
+                      <SidebarMenuItem key={action.title} className="px-1 mb-0.5">
+                        {hasChildren ? (
+                          <>
+                            <SidebarMenuButton
+                              onClick={() => toggleAction(action.title)}
+                              isActive={isActive}
+                              className="w-full justify-between hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                            >
+                              <div className="flex items-center gap-3">
+                                <action.icon className="size-5" width={20} height={20} />
+                                <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                              </div>
+                              <ChevronDown className={`size-4 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+                            </SidebarMenuButton>
+                            {isOpen && (
+                              <SidebarMenuSub className="ml-5 mt-1 border-l-2 border-sidebar-border/30 pl-3 gap-0.5 overflow-hidden animate-in slide-in-from-top-1 duration-200">
+                                {action.children!.map((child) => (
+                                  <SidebarMenuSubItem key={child.href}>
+                                    <SidebarMenuSubButton
+                                      asChild
+                                      isActive={pathname === `/${locale}${child.href}`}
+                                      className="text-[13px] py-2 h-9 font-medium hover:bg-sidebar-accent/50 rounded-md transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-semibold"
+                                    >
+                                      <Link href={`/${locale}${child.href}`}>
+                                        {t(child.translationKey)}
+                                      </Link>
+                                    </SidebarMenuSubButton>
+                                  </SidebarMenuSubItem>
+                                ))}
+                              </SidebarMenuSub>
+                            )}
+                          </>
+                        ) : (
+                          <SidebarMenuButton
+                            asChild
+                            isActive={isActive}
+                            className="hover:bg-sidebar-accent/50 h-10 px-3 rounded-lg transition-all duration-200 data-[active=true]:bg-primary/10 data-[active=true]:border-l-2 data-[active=true]:border-primary"
+                          >
+                            <Link href={`/${locale}${action.href}`} className="flex items-center gap-3">
+                              <action.icon className="size-5" width={20} height={20} />
+                              <span className="font-semibold text-sm">{t(action.translationKey)}</span>
+                            </Link>
+                          </SidebarMenuButton>
+                        )}
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </>
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -2066,3 +2066,567 @@ export interface ProductFilters {
   page?: number;
   pageSize?: number;
 }
+
+// ----------------------------------------------------------------------------
+// Article Groups Types (Artikelgruppen)
+// ----------------------------------------------------------------------------
+
+export type ArticleGroupStatus = "ACTIVE" | "INACTIVE";
+
+export interface ArticleGroup {
+  id: string;
+  groupCode: string;
+  groupName: string;
+  groupNameDE: string;
+  description?: string | null;
+  parentGroupId?: string | null;
+  parentGroupName?: string | null;
+  level: number;
+  sortOrder: number;
+  status: ArticleGroupStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  hasChildren: boolean;
+  articleCount: number;
+}
+
+export interface CreateArticleGroupRequest {
+  groupCode: string;
+  groupName: string;
+  groupNameDE: string;
+  description?: string | null;
+  parentGroupId?: string | null;
+  sortOrder?: number;
+}
+
+export interface UpdateArticleGroupRequest {
+  groupName?: string;
+  groupNameDE?: string;
+  description?: string | null;
+  parentGroupId?: string | null;
+  sortOrder?: number;
+  status?: ArticleGroupStatus;
+}
+
+// ----------------------------------------------------------------------------
+// Tour Types (Tourentypen)
+// ----------------------------------------------------------------------------
+
+export type TourTypeStatus = "ACTIVE" | "INACTIVE";
+export type TourCategory = "DISTRIBUTION" | "COLLECTION" | "COMBINED" | "EXPRESS" | "SCHEDULED";
+
+export interface TourType {
+  id: string;
+  typeCode: string;
+  typeName: string;
+  typeNameDE: string;
+  description?: string | null;
+  category: TourCategory;
+  defaultDurationMinutes?: number | null;
+  defaultDistanceKm?: number | null;
+  requiresSignature: boolean;
+  requiresPhoto: boolean;
+  allowsPartialDelivery: boolean;
+  status: TourTypeStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  tourCount: number;
+}
+
+export interface CreateTourTypeRequest {
+  typeCode: string;
+  typeName: string;
+  typeNameDE: string;
+  description?: string | null;
+  category: TourCategory;
+  defaultDurationMinutes?: number | null;
+  defaultDistanceKm?: number | null;
+  requiresSignature?: boolean;
+  requiresPhoto?: boolean;
+  allowsPartialDelivery?: boolean;
+}
+
+export interface UpdateTourTypeRequest {
+  typeName?: string;
+  typeNameDE?: string;
+  description?: string | null;
+  category?: TourCategory;
+  defaultDurationMinutes?: number | null;
+  defaultDistanceKm?: number | null;
+  requiresSignature?: boolean;
+  requiresPhoto?: boolean;
+  allowsPartialDelivery?: boolean;
+  status?: TourTypeStatus;
+}
+
+// ----------------------------------------------------------------------------
+// Loading Lists (Ladelisten)
+// ----------------------------------------------------------------------------
+
+export type LoadingListStatus = "DRAFT" | "CONFIRMED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+
+export interface LoadingListItem {
+  id: string;
+  productId?: string | null;
+  productCode?: string | null;
+  productName?: string | null;
+  quantity: number;
+  unitOfMeasure: string;
+  weightKg?: number | null;
+  volumeM3?: number | null;
+  sequenceNumber: number;
+  notes?: string | null;
+}
+
+export interface LoadingList {
+  id: string;
+  listNumber: string;
+  listDate: string;
+  vehicleId?: string | null;
+  vehicleLicensePlate?: string | null;
+  driverId?: string | null;
+  driverName?: string | null;
+  tourId?: string | null;
+  tourReference?: string | null;
+  status: LoadingListStatus;
+  items: LoadingListItem[];
+  totalQuantity: number;
+  totalWeightKg: number;
+  totalVolumeM3: number;
+  loadedAt?: string | null;
+  loadedBy?: string | null;
+  completedAt?: string | null;
+  notes?: string | null;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateLoadingListRequest {
+  listDate: string;
+  vehicleId?: string | null;
+  driverId?: string | null;
+  tourId?: string | null;
+  items: Omit<LoadingListItem, "id">[];
+  notes?: string | null;
+}
+
+export interface UpdateLoadingListRequest {
+  listDate?: string;
+  vehicleId?: string | null;
+  driverId?: string | null;
+  tourId?: string | null;
+  status?: LoadingListStatus;
+  items?: Omit<LoadingListItem, "id">[];
+  notes?: string | null;
+}
+
+// ----------------------------------------------------------------------------
+// Service Types (Leistungsarten)
+// ----------------------------------------------------------------------------
+
+export type ServiceTypeStatus = "ACTIVE" | "INACTIVE";
+export type ServiceCategory = "TRANSPORT" | "HANDLING" | "STORAGE" | "PACKAGING" | "SPECIAL";
+
+export interface ServiceTypeDefinition {
+  id: string;
+  serviceCode: string;
+  serviceName: string;
+  serviceNameDE: string;
+  description?: string | null;
+  category: ServiceCategory;
+  unitOfMeasure: string;
+  defaultPrice?: number | null;
+  defaultDurationMinutes?: number | null;
+  requiresVehicle: boolean;
+  requiresDriver: boolean;
+  isBillable: boolean;
+  status: ServiceTypeStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  usageCount: number;
+}
+
+export interface CreateServiceTypeRequest {
+  serviceCode: string;
+  serviceName: string;
+  serviceNameDE: string;
+  description?: string | null;
+  category: ServiceCategory;
+  unitOfMeasure: string;
+  defaultPrice?: number | null;
+  defaultDurationMinutes?: number | null;
+  requiresVehicle?: boolean;
+  requiresDriver?: boolean;
+  isBillable?: boolean;
+}
+
+export interface UpdateServiceTypeRequest {
+  serviceName?: string;
+  serviceNameDE?: string;
+  description?: string | null;
+  category?: ServiceCategory;
+  unitOfMeasure?: string;
+  defaultPrice?: number | null;
+  defaultDurationMinutes?: number | null;
+  requiresVehicle?: boolean;
+  requiresDriver?: boolean;
+  isBillable?: boolean;
+  status?: ServiceTypeStatus;
+}
+
+// ----------------------------------------------------------------------------
+// Zones/Regions (Zonen/Regionen)
+// ----------------------------------------------------------------------------
+
+export type ZoneStatus = "ACTIVE" | "INACTIVE";
+export type ZoneType = "DELIVERY" | "PRICING" | "SERVICE" | "RESTRICTION";
+
+export interface Zone {
+  id: string;
+  zoneCode: string;
+  zoneName: string;
+  zoneNameDE: string;
+  description?: string | null;
+  zoneType: ZoneType;
+  parentZoneId?: string | null;
+  parentZoneName?: string | null;
+  postalCodes: string[];
+  cities: string[];
+  regions: string[];
+  countryCode?: string | null;
+  polygon?: string | null;
+  centerLatitude?: number | null;
+  centerLongitude?: number | null;
+  radiusKm?: number | null;
+  status: ZoneStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  deliveryCount: number;
+}
+
+export interface CreateZoneRequest {
+  zoneCode: string;
+  zoneName: string;
+  zoneNameDE: string;
+  description?: string | null;
+  zoneType: ZoneType;
+  parentZoneId?: string | null;
+  postalCodes?: string[];
+  cities?: string[];
+  regions?: string[];
+  countryCode?: string | null;
+  polygon?: string | null;
+  centerLatitude?: number | null;
+  centerLongitude?: number | null;
+  radiusKm?: number | null;
+}
+
+export interface UpdateZoneRequest {
+  zoneName?: string;
+  zoneNameDE?: string;
+  description?: string | null;
+  zoneType?: ZoneType;
+  parentZoneId?: string | null;
+  postalCodes?: string[];
+  cities?: string[];
+  regions?: string[];
+  countryCode?: string | null;
+  polygon?: string | null;
+  centerLatitude?: number | null;
+  centerLongitude?: number | null;
+  radiusKm?: number | null;
+  status?: ZoneStatus;
+}
+
+// ----------------------------------------------------------------------------
+// Contact Persons (Ansprechpartner)
+// ----------------------------------------------------------------------------
+
+export type ContactPersonStatus = "ACTIVE" | "INACTIVE";
+export type ContactRole = "PRIMARY" | "SECONDARY" | "ACCOUNTING" | "TECHNICAL" | "LOGISTICS";
+
+export interface ContactPerson {
+  id: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  role: ContactRole;
+  department?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  mobile?: string | null;
+  fax?: string | null;
+  position?: string | null;
+  isPrimary: boolean;
+  customerId?: string | null;
+  customerName?: string | null;
+  companyId: string;
+  status: ContactPersonStatus;
+  notes?: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateContactPersonRequest {
+  firstName: string;
+  lastName: string;
+  role: ContactRole;
+  department?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  mobile?: string | null;
+  fax?: string | null;
+  position?: string | null;
+  isPrimary?: boolean;
+  customerId?: string | null;
+  notes?: string | null;
+}
+
+export interface UpdateContactPersonRequest {
+  firstName?: string;
+  lastName?: string;
+  role?: ContactRole;
+  department?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  mobile?: string | null;
+  fax?: string | null;
+  position?: string | null;
+  isPrimary?: boolean;
+  status?: ContactPersonStatus;
+  notes?: string | null;
+}
+
+// ----------------------------------------------------------------------------
+// Price Lists (Preislisten) - Extended from RateCards
+// ----------------------------------------------------------------------------
+
+export type PriceListStatus = "DRAFT" | "ACTIVE" | "EXPIRED" | "ARCHIVED";
+
+export interface PriceListEntry {
+  id: string;
+  productId?: string | null;
+  productCode?: string | null;
+  productName?: string | null;
+  serviceTypeId?: string | null;
+  serviceTypeName?: string | null;
+  unitPrice: number;
+  minQuantity?: number | null;
+  maxQuantity?: number | null;
+  discountPercentage: number;
+  notes?: string | null;
+}
+
+export interface PriceList {
+  id: string;
+  priceListCode: string;
+  priceListName: string;
+  description?: string | null;
+  customerId?: string | null;
+  customerName?: string | null;
+  validFrom: string;
+  validTo?: string | null;
+  currencyCode: string;
+  status: PriceListStatus;
+  entries: PriceListEntry[];
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  createdBy?: string | null;
+  approvedAt?: string | null;
+  approvedBy?: string | null;
+}
+
+export interface CreatePriceListRequest {
+  priceListCode: string;
+  priceListName: string;
+  description?: string | null;
+  customerId?: string | null;
+  validFrom: string;
+  validTo?: string | null;
+  currencyCode?: string;
+  entries?: Omit<PriceListEntry, "id">[];
+}
+
+export interface UpdatePriceListRequest {
+  priceListName?: string;
+  description?: string | null;
+  customerId?: string | null;
+  validFrom?: string;
+  validTo?: string | null;
+  status?: PriceListStatus;
+  entries?: Omit<PriceListEntry, "id">[];
+}
+
+// ----------------------------------------------------------------------------
+// Vehicle Type Definitions (Fahrzeugtypen)
+// ----------------------------------------------------------------------------
+
+export type VehicleTypeDefinitionStatus = "ACTIVE" | "INACTIVE";
+
+export interface VehicleTypeDefinition {
+  id: string;
+  typeCode: string;
+  typeName: string;
+  typeNameDE: string;
+  description?: string | null;
+  category: string;
+  defaultMaxWeightKg?: number | null;
+  defaultMaxVolumeM3?: number | null;
+  defaultPalletCapacity?: number | null;
+  requiredLicenseClass?: string | null;
+  defaultFuelType?: string | null;
+  status: VehicleTypeDefinitionStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  vehicleCount: number;
+}
+
+export interface CreateVehicleTypeDefinitionRequest {
+  typeCode: string;
+  typeName: string;
+  typeNameDE: string;
+  description?: string | null;
+  category: string;
+  defaultMaxWeightKg?: number | null;
+  defaultMaxVolumeM3?: number | null;
+  defaultPalletCapacity?: number | null;
+  requiredLicenseClass?: string | null;
+  defaultFuelType?: string | null;
+}
+
+export interface UpdateVehicleTypeDefinitionRequest {
+  typeName?: string;
+  typeNameDE?: string;
+  description?: string | null;
+  category?: string;
+  defaultMaxWeightKg?: number | null;
+  defaultMaxVolumeM3?: number | null;
+  defaultPalletCapacity?: number | null;
+  requiredLicenseClass?: string | null;
+  defaultFuelType?: string | null;
+  status?: VehicleTypeDefinitionStatus;
+}
+
+// ----------------------------------------------------------------------------
+// Depots/Warehouses (Depots/Lager)
+// ----------------------------------------------------------------------------
+
+export type DepotStatus = "ACTIVE" | "INACTIVE" | "MAINTENANCE";
+export type DepotType = "DEPOT" | "WAREHOUSE" | "DISTRIBUTION_CENTER" | "CROSS_DOCK";
+
+export interface DepotOperatingHours {
+  dayOfWeek: DayOfWeek;
+  openTime?: string | null;
+  closeTime?: string | null;
+  isClosed: boolean;
+}
+
+export interface Depot {
+  id: string;
+  depotCode: string;
+  depotName: string;
+  depotType: DepotType;
+  address?: Address | null;
+  contactName?: string | null;
+  contactPhone?: string | null;
+  contactEmail?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  capacity?: number | null;
+  capacityUnit?: string | null;
+  operatingHours: DepotOperatingHours[];
+  status: DepotStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  vehicleCount: number;
+  activeRouteCount: number;
+}
+
+export interface CreateDepotRequest {
+  depotCode: string;
+  depotName: string;
+  depotType: DepotType;
+  address?: Address | null;
+  contactName?: string | null;
+  contactPhone?: string | null;
+  contactEmail?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  capacity?: number | null;
+  capacityUnit?: string | null;
+  operatingHours?: DepotOperatingHours[];
+}
+
+export interface UpdateDepotRequest {
+  depotName?: string;
+  depotType?: DepotType;
+  address?: Address | null;
+  contactName?: string | null;
+  contactPhone?: string | null;
+  contactEmail?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
+  capacity?: number | null;
+  capacityUnit?: string | null;
+  operatingHours?: DepotOperatingHours[];
+  status?: DepotStatus;
+}
+
+// ----------------------------------------------------------------------------
+// Cost Centers (Kostenstellen)
+// ----------------------------------------------------------------------------
+
+export type CostCenterStatus = "ACTIVE" | "INACTIVE" | "CLOSED";
+export type CostCenterType = "OPERATIONAL" | "ADMINISTRATIVE" | "OVERHEAD" | "PROJECT";
+
+export interface CostCenter {
+  id: string;
+  costCenterCode: string;
+  costCenterName: string;
+  description?: string | null;
+  costCenterType: CostCenterType;
+  parentCostCenterId?: string | null;
+  parentCostCenterName?: string | null;
+  managerId?: string | null;
+  managerName?: string | null;
+  budget?: number | null;
+  budgetPeriod?: string | null;
+  currencyCode: string;
+  status: CostCenterStatus;
+  companyId: string;
+  createdAt: string;
+  updatedAt: string;
+  expenseCount: number;
+  currentSpend: number;
+}
+
+export interface CreateCostCenterRequest {
+  costCenterCode: string;
+  costCenterName: string;
+  description?: string | null;
+  costCenterType: CostCenterType;
+  parentCostCenterId?: string | null;
+  managerId?: string | null;
+  budget?: number | null;
+  budgetPeriod?: string | null;
+  currencyCode?: string;
+}
+
+export interface UpdateCostCenterRequest {
+  costCenterName?: string;
+  description?: string | null;
+  costCenterType?: CostCenterType;
+  parentCostCenterId?: string | null;
+  managerId?: string | null;
+  budget?: number | null;
+  budgetPeriod?: string | null;
+  status?: CostCenterStatus;
+}
