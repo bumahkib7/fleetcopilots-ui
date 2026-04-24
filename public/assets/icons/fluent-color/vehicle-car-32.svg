@@ -1,0 +1,24 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 13L10 9H22L24 13V21H22" fill="url(#paint0_linear_car)" stroke="url(#paint1_linear_car)" stroke-width="1.5"/>
+  <path d="M10 21H22V23H10V21Z" fill="url(#paint2_linear_car)"/>
+  <circle cx="11" cy="23" r="2.5" fill="#323130"/>
+  <circle cx="11" cy="23" r="1.5" fill="#8A8886"/>
+  <circle cx="21" cy="23" r="2.5" fill="#323130"/>
+  <circle cx="21" cy="23" r="1.5" fill="#8A8886"/>
+  <rect x="11" y="11" width="4" height="3" rx="0.5" fill="#50E6FF" opacity="0.6"/>
+  <rect x="17" y="11" width="4" height="3" rx="0.5" fill="#50E6FF" opacity="0.6"/>
+  <defs>
+    <linearGradient id="paint0_linear_car" x1="8" y1="9" x2="24" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D13438"/>
+      <stop offset="1" stop-color="#A4262C"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_car" x1="8" y1="9" x2="24" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E74856"/>
+      <stop offset="1" stop-color="#D13438"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_car" x1="10" y1="21" x2="22" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D13438"/>
+      <stop offset="1" stop-color="#A4262C"/>
+    </linearGradient>
+  </defs>
+</svg>

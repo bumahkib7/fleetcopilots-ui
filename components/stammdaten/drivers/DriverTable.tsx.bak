@@ -1,0 +1,212 @@
+// ============================================================================
+// DriverTable - Driver list with filters and search
+// ============================================================================
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { ColumnDef } from "@tanstack/react-table";
+import { DataTable } from "@/components/shared/DataTable";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Person24Regular } from "@fluentui/react-icons";
+import { useDrivers } from "@/hooks/use-drivers";
+import type { Driver, DriverStatus } from "@/types/api";
+
+// ----------------------------------------------------------------------------
+// Translations (DE + EN)
+// ----------------------------------------------------------------------------
+
+const translations = {
+  de: {
+    title: "Fahrer",
+    addDriver: "Fahrer hinzufügen",
+    search: "Suchen...",
+    filterByStatus: "Nach Status filtern",
+    allStatuses: "Alle Status",
+    employeeId: "Mitarbeiter-ID",
+    name: "Name",
+    email: "E-Mail",
+    phone: "Telefon",
+    status: "Status",
+    licenses: "Führerscheine",
+    currentVehicle: "Aktuelles Fahrzeug",
+    actions: "Aktionen",
+    noDrivers: "Keine Fahrer",
+    noDriversDescription: "Es wurden keine Fahrer gefunden.",
+    loadingDrivers: "Fahrer werden geladen...",
+    AVAILABLE: "Verfügbar",
+    ON_DUTY: "Im Dienst",
+    OFF_DUTY: "Außer Dienst",
+    ON_LEAVE: "Im Urlaub",
+  },
+  en: {
+    title: "Drivers",
+    addDriver: "Add Driver",
+    search: "Search...",
+    filterByStatus: "Filter by status",
+    allStatuses: "All Statuses",
+    employeeId: "Employee ID",
+    name: "Name",
+    email: "Email",
+    phone: "Phone",
+    status: "Status",
+    licenses: "Licenses",
+    currentVehicle: "Current Vehicle",
+    actions: "Actions",
+    noDrivers: "No Drivers",
+    noDriversDescription: "No drivers found.",
+    loadingDrivers: "Loading drivers...",
+    AVAILABLE: "Available",
+    ON_DUTY: "On Duty",
+    OFF_DUTY: "Off Duty",
+    ON_LEAVE: "On Leave",
+  },
+};
+
+// ----------------------------------------------------------------------------
+// Status Badge Component
+// ----------------------------------------------------------------------------
+
+function DriverStatusBadge({ status, locale = "de" }: { status: DriverStatus; locale?: "de" | "en" }) {
+  const t = translations[locale];
+
+  const variantMap: Record<DriverStatus, "default" | "secondary" | "destructive"> = {
+    AVAILABLE: "default",
+    ON_DUTY: "secondary",
+    OFF_DUTY: "secondary",
+    ON_LEAVE: "destructive",
+  };
+
+  return (
+    <Badge variant={variantMap[status]}>
+      {t[status]}
+    </Badge>
+  );
+}
+
+// ----------------------------------------------------------------------------
+// DriverTable Component
+// ----------------------------------------------------------------------------
+
+interface DriverTableProps {
+  locale?: "de" | "en";
+}
+
+export function DriverTable({ locale = "de" }: DriverTableProps) {
+  const router = useRouter();
+  const t = translations[locale];
+
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState<DriverStatus | "all">("all");
+
+  const { data, isLoading } = useDrivers({
+    page: 0,
+    pageSize: 10,
+    search: search || undefined,
+    status: statusFilter !== "all" ? statusFilter : undefined,
+  });
+
+  const columns: ColumnDef<Driver>[] = [
+    {
+      accessorKey: "employeeId",
+      header: t.employeeId,
+    },
+    {
+      accessorKey: "name",
+      header: t.name,
+      cell: ({ row }) => {
+        const driver = row.original;
+        return `${driver.firstName} ${driver.lastName}`;
+      },
+    },
+    {
+      accessorKey: "email",
+      header: t.email,
+    },
+    {
+      accessorKey: "phone",
+      header: t.phone,
+    },
+    {
+      accessorKey: "status",
+      header: t.status,
+      cell: ({ row }) => (
+        <DriverStatusBadge status={row.original.status} locale={locale} />
+      ),
+    },
+    {
+      accessorKey: "licenses",
+      header: t.licenses,
+      cell: ({ row }) => {
+        const licenses = row.original.licenses || [];
+        return licenses.map((l) => l.type).join(", ") || "-";
+      },
+    },
+    {
+      accessorKey: "currentVehicleId",
+      header: t.currentVehicle,
+      cell: ({ row }) => row.original.currentVehicleId || "-",
+    },
+  ];
+
+  const handleRowClick = (driver: Driver) => {
+    router.push(`/${locale}/dashboard/stammdaten/drivers/${driver.id}`);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold">{t.title}</h2>
+        <Button onClick={() => router.push(`/${locale}/dashboard/stammdaten/drivers/new`)}>
+          <Person24Regular className="mr-2" />
+          {t.addDriver}
+        </Button>
+      </div>
+
+      <div className="flex items-center gap-4">
+        <Input
+          placeholder={t.search}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="max-w-sm"
+        />
+
+        <Select
+          value={statusFilter}
+          onValueChange={(value) => setStatusFilter(value as DriverStatus | "all")}
+        >
+          <SelectTrigger className="w-[200px]">
+            <SelectValue placeholder={t.filterByStatus} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t.allStatuses}</SelectItem>
+            <SelectItem value="AVAILABLE">{t.AVAILABLE}</SelectItem>
+            <SelectItem value="ON_DUTY">{t.ON_DUTY}</SelectItem>
+            <SelectItem value="OFF_DUTY">{t.OFF_DUTY}</SelectItem>
+            <SelectItem value="ON_LEAVE">{t.ON_LEAVE}</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <DataTable
+        columns={columns}
+        data={data?.data || []}
+        isLoading={isLoading}
+        onRowClick={handleRowClick}
+        emptyStateTitle={t.noDrivers}
+        emptyStateDescription={t.noDriversDescription}
+        pagination={true}
+      />
+    </div>
+  );
+}

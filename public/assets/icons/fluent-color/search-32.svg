@@ -1,0 +1,15 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="14" cy="14" r="8" fill="url(#paint0_linear_search)"/>
+  <path d="M20 20L27 27" stroke="url(#paint1_linear_search)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="14" cy="14" r="5" fill="#FFFFFF" opacity="0.3"/>
+  <defs>
+    <linearGradient id="paint0_linear_search" x1="6" y1="6" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#50E6FF"/>
+      <stop offset="1" stop-color="#0078D4"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_search" x1="20" y1="20" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078D4"/>
+      <stop offset="1" stop-color="#004E8C"/>
+    </linearGradient>
+  </defs>
+</svg>

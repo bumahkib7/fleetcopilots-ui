@@ -1,0 +1,14 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M11 8L6 13L11 18" stroke="url(#paint0_linear_undo)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M6 13H18C21.3137 13 24 15.6863 24 19V19C24 22.3137 21.3137 25 18 25H12" stroke="url(#paint1_linear_undo)" stroke-width="2.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="paint0_linear_undo" x1="6" y1="8" x2="11" y2="18" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078D4"/>
+      <stop offset="1" stop-color="#004E8C"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_undo" x1="6" y1="13" x2="24" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078D4"/>
+      <stop offset="1" stop-color="#004E8C"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,295 @@
+// ============================================================================
+// CustomerTable - Customer list with filters and search
+// ============================================================================
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import type { ColumnDef } from "@tanstack/react-table";
+import { DataTable } from "@/components/shared/DataTable";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Person24Regular } from "@fluentui/react-icons";
+import { useCustomers } from "@/lib/hooks/stammdaten/use-customers";
+import type { Customer, CustomerType, CustomerStatus } from "@/types/stammdaten";
+
+// ----------------------------------------------------------------------------
+// Translations (DE + EN)
+// ----------------------------------------------------------------------------
+
+const translations = {
+  de: {
+    title: "Kunden",
+    addCustomer: "Kunde hinzufügen",
+    search: "Suchen...",
+    filterByType: "Nach Typ filtern",
+    filterByStatus: "Nach Status filtern",
+    allTypes: "Alle Typen",
+    allStatuses: "Alle Status",
+    customerNumber: "Kundennummer",
+    name: "Name",
+    type: "Typ",
+    city: "Stadt",
+    paymentTerms: "Zahlungsbedingungen",
+    balance: "Saldo",
+    status: "Status",
+    actions: "Aktionen",
+    noCustomers: "Keine Kunden",
+    noCustomersDescription: "Es wurden keine Kunden gefunden.",
+    loadingCustomers: "Kunden werden geladen...",
+    // Customer types
+    BUSINESS: "Unternehmen",
+    PRIVATE: "Privat",
+    // Customer status
+    ACTIVE: "Aktiv",
+    INACTIVE: "Inaktiv",
+    BLOCKED: "Gesperrt",
+    // Payment terms
+    NET_30: "Netto 30",
+    NET_60: "Netto 60",
+    NET_90: "Netto 90",
+    PREPAID: "Vorkasse",
+    COD: "Nachnahme",
+    // Balance status
+    balanceOk: "OK",
+    balanceWarning: "Warnung",
+    balanceOverLimit: "Limit überschritten",
+  },
+  en: {
+    title: "Customers",
+    addCustomer: "Add Customer",
+    search: "Search...",
+    filterByType: "Filter by type",
+    filterByStatus: "Filter by status",
+    allTypes: "All Types",
+    allStatuses: "All Statuses",
+    customerNumber: "Customer #",
+    name: "Name",
+    type: "Type",
+    city: "City",
+    paymentTerms: "Payment Terms",
+    balance: "Balance",
+    status: "Status",
+    actions: "Actions",
+    noCustomers: "No Customers",
+    noCustomersDescription: "No customers found.",
+    loadingCustomers: "Loading customers...",
+    // Customer types
+    BUSINESS: "Business",
+    PRIVATE: "Private",
+    // Customer status
+    ACTIVE: "Active",
+    INACTIVE: "Inactive",
+    BLOCKED: "Blocked",
+    // Payment terms
+    NET_30: "Net 30",
+    NET_60: "Net 60",
+    NET_90: "Net 90",
+    PREPAID: "Prepaid",
+    COD: "COD",
+    // Balance status
+    balanceOk: "OK",
+    balanceWarning: "Warning",
+    balanceOverLimit: "Over Limit",
+  },
+};
+
+// ----------------------------------------------------------------------------
+// Status Badge Component
+// ----------------------------------------------------------------------------
+
+function CustomerStatusBadge({
+  status,
+  locale = "de",
+}: {
+  status: CustomerStatus;
+  locale?: "de" | "en";
+}) {
+  const t = translations[locale];
+
+  const variantMap: Record<CustomerStatus, "default" | "secondary" | "destructive"> = {
+    ACTIVE: "default",
+    INACTIVE: "secondary",
+    BLOCKED: "destructive",
+  };
+
+  return <Badge variant={variantMap[status]}>{t[status]}</Badge>;
+}
+
+// ----------------------------------------------------------------------------
+// Balance Display Component
+// ----------------------------------------------------------------------------
+
+function BalanceDisplay({
+  balance,
+  creditLimit,
+  locale = "de",
+}: {
+  balance: number;
+  creditLimit: number;
+  locale?: "de" | "en";
+}) {
+  const percentage = (balance / creditLimit) * 100;
+  const formatter = new Intl.NumberFormat(locale === "de" ? "de-DE" : "en-US", {
+    style: "currency",
+    currency: "EUR",
+  });
+
+  let color = "text-green-600";
+  if (percentage >= 100) {
+    color = "text-red-600";
+  } else if (percentage >= 80) {
+    color = "text-yellow-600";
+  }
+
+  return <span className={color}>{formatter.format(balance)}</span>;
+}
+
+// ----------------------------------------------------------------------------
+// CustomerTable Component
+// ----------------------------------------------------------------------------
+
+interface CustomerTableProps {
+  locale?: "de" | "en";
+}
+
+export function CustomerTable({ locale = "de" }: CustomerTableProps) {
+  const router = useRouter();
+  const t = translations[locale];
+
+  const [search, setSearch] = useState("");
+  const [typeFilter, setTypeFilter] = useState<CustomerType | "all">("all");
+  const [statusFilter, setStatusFilter] = useState<CustomerStatus | "all">("all");
+
+  const { data, isLoading } = useCustomers({
+    page: 0,
+    pageSize: 10,
+    search: search || undefined,
+    type: typeFilter !== "all" ? typeFilter : undefined,
+    status: statusFilter !== "all" ? statusFilter : undefined,
+  });
+
+  const columns: ColumnDef<Customer>[] = [
+    {
+      accessorKey: "customerNumber",
+      header: t.customerNumber,
+    },
+    {
+      accessorKey: "name",
+      header: t.name,
+      cell: ({ row }) => {
+        const customer = row.original;
+        if (customer.type === "BUSINESS") {
+          return customer.companyName || customer.name;
+        }
+        return `${customer.firstName || ""} ${customer.lastName || ""}`.trim() || customer.name;
+      },
+    },
+    {
+      accessorKey: "type",
+      header: t.type,
+      cell: ({ row }) => (
+        <Badge variant="outline">{t[row.original.type]}</Badge>
+      ),
+    },
+    {
+      accessorKey: "address.city",
+      header: t.city,
+      cell: ({ row }) => row.original.address?.city || "-",
+    },
+    {
+      accessorKey: "paymentTerms",
+      header: t.paymentTerms,
+      cell: ({ row }) => t[row.original.paymentTerms],
+    },
+    {
+      accessorKey: "currentBalance",
+      header: t.balance,
+      cell: ({ row }) => (
+        <BalanceDisplay
+          balance={row.original.currentBalance}
+          creditLimit={row.original.creditLimit}
+          locale={locale}
+        />
+      ),
+    },
+    {
+      accessorKey: "status",
+      header: t.status,
+      cell: ({ row }) => <CustomerStatusBadge status={row.original.status} locale={locale} />,
+    },
+  ];
+
+  const handleRowClick = (customer: Customer) => {
+    router.push(`/${locale}/dashboard/stammdaten/customers/${customer.id}`);
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold">{t.title}</h2>
+        <Button onClick={() => router.push(`/${locale}/dashboard/stammdaten/customers/new`)}>
+          <Person24Regular className="mr-2" />
+          {t.addCustomer}
+        </Button>
+      </div>
+
+      <div className="flex items-center gap-4">
+        <Input
+          placeholder={t.search}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className="max-w-sm"
+        />
+
+        <Select
+          value={typeFilter}
+          onValueChange={(value) => setTypeFilter(value as CustomerType | "all")}
+        >
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder={t.filterByType} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t.allTypes}</SelectItem>
+            <SelectItem value="BUSINESS">{t.BUSINESS}</SelectItem>
+            <SelectItem value="PRIVATE">{t.PRIVATE}</SelectItem>
+          </SelectContent>
+        </Select>
+
+        <Select
+          value={statusFilter}
+          onValueChange={(value) => setStatusFilter(value as CustomerStatus | "all")}
+        >
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder={t.filterByStatus} />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{t.allStatuses}</SelectItem>
+            <SelectItem value="ACTIVE">{t.ACTIVE}</SelectItem>
+            <SelectItem value="INACTIVE">{t.INACTIVE}</SelectItem>
+            <SelectItem value="BLOCKED">{t.BLOCKED}</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      <DataTable
+        columns={columns}
+        data={data?.data || []}
+        isLoading={isLoading}
+        onRowClick={handleRowClick}
+        emptyStateTitle={t.noCustomers}
+        emptyStateDescription={t.noCustomersDescription}
+        pagination={true}
+      />
+    </div>
+  );
+}

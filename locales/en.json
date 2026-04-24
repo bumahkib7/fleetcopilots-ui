@@ -1,0 +1,2566 @@
+{
+  "common": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "getStarted": "Get Started",
+    "logout": "Logout",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "loading": "Loading...",
+    "welcome": "Welcome",
+    "welcomeBack": "Welcome back",
+    "error": "Error",
+    "delete": "Delete",
+    "actions": "Actions",
+    "openMenu": "Open menu",
+    "copyId": "Copy ID"
+  },
+  "home": {
+    "title": "FleetCopilots",
+    "subtitle": "Fleet management made simple"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign In",
+      "subtitle": "Enter your credentials to access your account",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "signingIn": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "successMessage": "Welcome back!",
+      "errorMessage": "Invalid credentials"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Enter your details to get started with FleetCopilots",
+      "name": "Full Name",
+      "namePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "name@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "Create a strong password",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Confirm your password",
+      "creatingAccount": "Creating account...",
+      "createAccount": "Create Account",
+      "haveAccount": "Already have an account?",
+      "successMessage": "Account created successfully!",
+      "errorMessage": "Failed to create account"
+    },
+    "validation": {
+      "invalidEmail": "Invalid email address",
+      "passwordMin": "Password must be at least 8 characters",
+      "nameMin": "Name must be at least 2 characters",
+      "passwordsNoMatch": "Passwords don't match"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcomeBack": "Welcome back, {name}",
+    "fleetOverview": {
+      "title": "Fleet Overview",
+      "description": "Monitor your fleet in real-time",
+      "activeVehicles": "Active vehicles"
+    },
+    "routes": {
+      "title": "Routes",
+      "description": "Active delivery routes",
+      "inProgress": "Routes in progress"
+    },
+    "drivers": {
+      "title": "Drivers",
+      "description": "Available drivers",
+      "online": "Drivers online"
+    },
+    "logoutSuccess": "Logged out successfully"
+  },
+  "cockpit": {
+    "title": "Dispatcher Cockpit",
+    "subtitle": "Real-time fleet operations control center",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit Fullscreen",
+    "resetLayout": "Reset Layout",
+    "liveMap": "Live Map",
+    "timeline": "Route Timeline",
+    "routeList": "All Routes",
+    "activeRoutes": "Active Routes",
+    "live": "LIVE",
+    "mapPlaceholder": "Live tracking map will appear here",
+    "viewDetails": "View Details",
+    "track": "Track",
+    "noRoutes": "No routes available",
+    "noActiveRoutes": "No active routes at the moment",
+    "layoutReset": "Layout has been reset",
+    "filters": {
+      "title": "Filters",
+      "searchPlaceholder": "Search routes...",
+      "status": "Status",
+      "vehicle": "Vehicle",
+      "driver": "Driver",
+      "allStatuses": "All Statuses",
+      "statusPlanned": "Planned",
+      "statusInProgress": "In Progress",
+      "statusCompleted": "Completed",
+      "statusCancelled": "Cancelled",
+      "allVehicles": "All Vehicles",
+      "allDrivers": "All Drivers",
+      "showing": "Showing",
+      "of": "of",
+      "routes": "routes",
+      "clearAll": "Clear All",
+      "noMatchingRoutes": "No matching routes found"
+    },
+    "actions": {
+      "optimizeRoutes": "Optimize Routes",
+      "optimizeRoutesTooltip": "Start automatic route optimization",
+      "assignDriver": "Assign Driver",
+      "assignDriverTooltip": "Assign driver to selected route",
+      "createRoute": "Create Route",
+      "createRouteTooltip": "Create new route",
+      "sendAlert": "Send Alert",
+      "sendAlertTooltip": "Broadcast message to drivers",
+      "exportReport": "Export Report",
+      "exportReportTooltip": "Export current state as report",
+      "requiresSelection": "Requires selected route",
+      "confirm": {
+        "confirm": "Confirm",
+        "alertTitle": "Send Alert",
+        "alertDescription": "Are you sure you want to send an alert to all active drivers? This action will notify all drivers."
+      }
+    },
+    "kpis": {
+      "unplannedOrders": "Unplanned Orders",
+      "routesReady": "Routes Ready",
+      "activeRoutes": "Active Routes",
+      "failedDeliveries": "Failed Deliveries",
+      "missingPOD": "Missing POD",
+      "blockedVehicles": "Blocked Vehicles",
+      "driverAbsences": "Driver Absences"
+    },
+    "severity": {
+      "red": "Critical",
+      "yellow": "Warning",
+      "green": "Normal"
+    },
+    "actionQueue": {
+      "title": "Action Queue",
+      "subtitle": "Sorted by urgency",
+      "items": "items",
+      "noActions": "No actions required",
+      "fixNow": "Fix Now"
+    },
+    "eventFeed": {
+      "title": "Event Feed",
+      "subtitle": "Live updates via WebSocket",
+      "live": "Live",
+      "noEvents": "No recent events",
+      "entityType": {
+        "route": "Route",
+        "vehicle": "Vehicle",
+        "driver": "Driver",
+        "order": "Order"
+      }
+    }
+  },
+  "nav": {
+    "tagline": "Fleet Management",
+    "goals": {
+      "planning": "Transport Planning",
+      "masterdata": "Master Data",
+      "orders": "Orders",
+      "fleet": "Fleet & Assets",
+      "execution": "Execution",
+      "finance": "Finance",
+      "compliance": "Maintenance",
+      "analytics": "Statistics",
+      "warehouse": "Warehouse",
+      "admin": "Administration"
+    },
+    "actions": {
+      "cockpit": "Cockpit",
+      "tours": {
+        "_self": "Tours",
+        "all": "All Tours",
+        "open": "Open Tours",
+        "status": "Tour Status"
+      },
+      "tos": {
+        "_self": "Transport Orders",
+        "all": "All TOs",
+        "grouped": "Grouped TOs"
+      },
+      "partners": {
+        "_self": "Business Partners",
+        "customers": "Customers",
+        "carriers": "Carriers"
+      },
+      "locations": "Locations",
+      "equipment": {
+        "_self": "Equipment",
+        "trailers": "Trailers",
+        "maintenance": "Maintenance"
+      },
+      "drivers": "Drivers",
+      "rateCards": "Rate Cards",
+      "operatingHours": "Operating Hours",
+      "productCatalog": "Product Catalog",
+      "salesOrders": "Sales Orders",
+      "contracts": "Contracts",
+      "vehicles": "Vehicles",
+      "telematics": "Telematics",
+      "liveMap": "Live Map",
+      "progress": "Route Progress",
+      "pod": "POD",
+      "invoicing": "Invoicing",
+      "payments": "Payments",
+      "workOrders": "Work Orders",
+      "compliance": "Compliance",
+      "performance": "Performance",
+      "inventory": "Inventory",
+      "users": "Users",
+      "roles": "Roles",
+      "settings": "Settings",
+      "org": "Organization"
+    },
+    "organizations": "Switch Organization"
+  },
+  "routes": {
+    "list": {
+      "title": "Routes",
+      "description": "Manage your delivery routes",
+      "noRoutes": "No routes found",
+      "filterByStatus": "Filter by status",
+      "filterByDriver": "Filter by driver",
+      "filterByVehicle": "Filter by vehicle",
+      "allStatuses": "All statuses",
+      "allDrivers": "All drivers",
+      "allVehicles": "All vehicles",
+      "searchPlaceholder": "Search routes...",
+      "gridView": "Grid",
+      "timelineView": "Timeline"
+    },
+    "detail": {
+      "title": "Route Details",
+      "overview": "Overview",
+      "waypoints": "Waypoints",
+      "timeline": "Timeline",
+      "noWaypoints": "No waypoints",
+      "estimatedDuration": "Estimated Duration",
+      "actualDuration": "Actual Duration",
+      "distance": "Distance",
+      "startedAt": "Started At",
+      "completedAt": "Completed At",
+      "notStarted": "Not started yet",
+      "notCompleted": "Not completed yet"
+    },
+    "status": {
+      "planned": "Planned",
+      "in_progress": "In Progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "waypointType": {
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "stop": "Stop"
+    },
+    "actions": {
+      "startRoute": "Start Route",
+      "completeRoute": "Complete Route",
+      "cancelRoute": "Cancel Route",
+      "viewDetails": "View Details",
+      "confirmStart": "Confirm Start",
+      "confirmCancel": "Confirm Cancellation"
+    },
+    "startDialog": {
+      "title": "Start Route",
+      "description": "Are you sure you want to start this route?",
+      "capturingLocation": "Capturing GPS location...",
+      "locationCaptured": "GPS location captured",
+      "locationError": "Failed to capture GPS location",
+      "starting": "Starting route...",
+      "success": "Route started successfully",
+      "error": "Failed to start route"
+    },
+    "vehicle": "Vehicle",
+    "driver": "Driver",
+    "notAssigned": "Not assigned",
+    "stops": "stops",
+    "eta": "ETA"
+  },
+  "pod": {
+    "back": "Back",
+    "offline": "Offline",
+    "queued": "Queued",
+    "submitting": "Submitting POD...",
+    "steps": {
+      "photo": "Photo",
+      "signature": "Signature",
+      "recipient": "Details"
+    },
+    "titles": {
+      "photo": "Capture Delivery Photo",
+      "signature": "Recipient Signature",
+      "recipient": "Recipient Details"
+    },
+    "descriptions": {
+      "photo": "Take a photo of the delivered package",
+      "signature": "Collect signature from the recipient",
+      "recipient": "Enter recipient information"
+    },
+    "photo": {
+      "takePhoto": "Take Photo",
+      "uploadPhoto": "Upload Photo",
+      "or": "or",
+      "preview": "Photo preview",
+      "retake": "Retake",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "cameraError": "Unable to access camera. Please check permissions.",
+      "invalidFileType": "Please select an image file",
+      "fileTooLarge": "File size must be less than 10MB"
+    },
+    "signature": {
+      "placeholder": "Sign here with your finger or mouse",
+      "clear": "Clear",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "instructions": "Draw your signature in the box above"
+    },
+    "recipient": {
+      "name": "Recipient Name",
+      "namePlaceholder": "Enter recipient's full name",
+      "nameRequired": "Recipient name is required",
+      "nameTooShort": "Name must be at least 2 characters",
+      "relation": "Relationship to Customer",
+      "relationPlaceholder": "Select relationship",
+      "relations": {
+        "customer": "Customer",
+        "authorized_person": "Authorized Person",
+        "neighbor": "Neighbor",
+        "reception": "Reception",
+        "other": "Other"
+      },
+      "notes": "Delivery Notes",
+      "notesPlaceholder": "Add any special notes about the delivery",
+      "gpsLocation": "GPS Location",
+      "gpsNotSupported": "GPS is not supported on this device",
+      "gpsError": "Unable to capture GPS location",
+      "capturingGps": "Capturing GPS coordinates...",
+      "gpsSuccess": "GPS captured",
+      "gpsNotCaptured": "GPS not captured yet",
+      "recapture": "Recapture",
+      "capture": "Capture",
+      "gpsOptional": "GPS capture is optional but recommended",
+      "submit": "Complete Delivery",
+      "cancel": "Cancel",
+      "requiredFields": "Required field"
+    },
+    "success": {
+      "submitted": "POD submitted successfully",
+      "queued": "POD queued for submission when online"
+    },
+    "errors": {
+      "missingData": "Photo and signature are required",
+      "submission": "Failed to submit POD. Please try again."
+    },
+    "offlineMode": {
+      "title": "Offline Mode",
+      "description": "Your POD will be saved and automatically submitted when you're back online."
+    }
+  },
+  "tracking": {
+    "title": "Live Tracking",
+    "subtitle": "Real-time fleet monitoring",
+    "map": {
+      "connectionStatus": {
+        "live": "Live",
+        "disconnected": "Connection lost",
+        "reconnecting": "Reconnecting...",
+        "error": "Connection error"
+      },
+      "vehicles": {
+        "one": "vehicle",
+        "other": "vehicles"
+      },
+      "noVehicles": "No active vehicles found",
+      "noVehiclesDesc": "GPS updates will appear when vehicles become active",
+      "vehicleInfo": "Vehicle Information",
+      "vehicleId": "Vehicle ID",
+      "loadingDetails": "Loading details...",
+      "close": "Close"
+    },
+    "filters": {
+      "route": "Route",
+      "allRoutes": "All Routes",
+      "vehicle": "Vehicle",
+      "allVehicles": "All Vehicles"
+    },
+    "vehicleStatus": {
+      "active": "Active",
+      "delayed": "Delayed",
+      "failed": "Failed"
+    },
+    "waypointPopup": {
+      "eta": "ETA",
+      "arrived": "Arrived"
+    }
+  },
+  "compliance": {
+    "drivingTimer": {
+      "title": "EU 561/2006 Driving Time Monitor",
+      "description": "Real-time monitoring of driving and rest periods",
+      "continuous": "Continuous Driving Time",
+      "daily": "Daily Driving Time",
+      "driven": "Driven",
+      "limit": "Limit",
+      "status": {
+        "compliant": "Compliant",
+        "breakDue": "Break Required",
+        "blockDue": "Must Stop Driving"
+      },
+      "legalDisclaimer": "Per EC Regulation 561/2006. This display is for information only. The driver is responsible for compliance."
+    },
+    "breakWarning": {
+      "warningTitle": "Break Warning",
+      "warningMessage": "{minutes} minutes remaining until mandatory break",
+      "blockTitle": "Stop Driving",
+      "blockMessage": "Maximum driving time reached. You must take a break now.",
+      "acknowledge": "Acknowledged"
+    },
+    "dataExport": {
+      "title": "Data Export",
+      "subtitle": "Download your personal data",
+      "cardTitle": "GDPR Art. 15 - Right of Access",
+      "cardDescription": "You have the right to obtain a copy of all personal data stored about you.",
+      "legalNotice": "Under GDPR Art. 15, you have the right to request access to your personal data. We will provide this information in a structured, commonly used, and machine-readable format.",
+      "selectData": "Select data to export",
+      "options": {
+        "personalData": "Personal Data",
+        "personalDataDesc": "Name, email, phone number, address",
+        "routeHistory": "Route History",
+        "routeHistoryDesc": "All routes and deliveries driven",
+        "telematicsData": "Telematics Data",
+        "telematicsDataDesc": "GPS positions, vehicle data",
+        "invoices": "Invoices",
+        "invoicesDesc": "Billing data and invoices"
+      },
+      "selectFormat": "Select export format",
+      "exportStatus": "Export Status",
+      "status": {
+        "processing": "Processing",
+        "completed": "Completed",
+        "failed": "Failed"
+      },
+      "downloadButton": "Download Data",
+      "expiresAt": "Expires on {date}",
+      "requestButton": "Request Data Export",
+      "requesting": "Processing request...",
+      "requestSuccess": "Export requested",
+      "processingMessage": "Your data is being exported. This may take a few minutes.",
+      "requestError": "Export request failed",
+      "requestErrorMessage": "Failed to request data export. Please try again later.",
+      "downloadStarted": "Download started",
+      "legalFooter": "All exported data is transmitted encrypted. The download link is valid for 7 days."
+    },
+    "deleteAccount": {
+      "title": "Delete Account",
+      "subtitle": "Permanently delete your account and all associated data",
+      "cardTitle": "GDPR Art. 17 - Right to be Forgotten",
+      "cardDescription": "You have the right to request deletion of your personal data.",
+      "warning": {
+        "title": "This action cannot be undone",
+        "permanent": "All your data will be permanently deleted",
+        "dataLoss": "You will lose access to all routes, reports, and settings",
+        "noRecover": "Deleted accounts cannot be recovered",
+        "immediate": "Deletion will occur within 30 days"
+      },
+      "retention": {
+        "title": "Important retention notice:",
+        "message": "Under German tax law (§147 AO), we must retain invoices and accounting documents for 10 years. These documents will be pseudonymized and cannot be fully deleted."
+      },
+      "step1": {
+        "title": "Step 1: Request Confirmation Code",
+        "description": "We will send you a 6-digit code via email to verify your identity.",
+        "button": "Send Code via Email",
+        "sending": "Sending code..."
+      },
+      "step2": {
+        "title": "Step 2: Enter Code and Confirm",
+        "description": "Enter the 6-digit code we sent to your email address.",
+        "codeLabel": "Confirmation Code",
+        "codePlaceholder": "000000",
+        "reasonLabel": "Reason for deletion (optional)",
+        "reasonPlaceholder": "Tell us why you want to delete your account",
+        "reasonHint": "Optional - helps us improve our service",
+        "button": "Permanently Delete Account",
+        "backButton": "Go Back"
+      },
+      "dialog": {
+        "title": "Final Confirmation Required",
+        "description": "This is your last chance to reconsider this decision.",
+        "confirmMessage": "If you proceed:",
+        "point1": "Your account will be deleted within 30 days",
+        "point2": "You will lose access to all your data",
+        "point3": "You cannot reverse this decision",
+        "cancelButton": "Cancel",
+        "confirmButton": "Yes, Delete Account",
+        "processing": "Processing..."
+      },
+      "currentAccount": "Current account:",
+      "codeSent": "Code sent",
+      "codeSentMessage": "Check your email for the confirmation code.",
+      "codeError": "Failed to send code",
+      "codeErrorMessage": "Could not send confirmation code. Please try again later.",
+      "codeRequired": "Please enter the confirmation code",
+      "deletionScheduled": "Deletion scheduled",
+      "deletionScheduledMessage": "Your account will be deleted on {date}.",
+      "soon": "soon",
+      "deletionError": "Deletion failed",
+      "deletionErrorMessage": "Could not process account deletion. Please check the code.",
+      "legalFooter": "Per GDPR Art. 17. Certain data cannot be deleted due to legal retention requirements."
+    }
+  },
+  "planning": {
+    "tours": {
+      "title": "Tours",
+      "subtitle": "Manage your tours and routes",
+      "loading": "Loading tours...",
+      "createTour": "Create Tour",
+      "searchPlaceholder": "Search tours...",
+      "emptyState": {
+        "title": "No tours available",
+        "description": "Create your first tour to get started"
+      },
+      "columns": {
+        "name": "Name",
+        "status": "Status",
+        "vehicle": "Vehicle",
+        "driver": "Driver",
+        "stops": "Stops",
+        "distance": "Distance",
+        "duration": "Duration",
+        "created": "Created"
+      },
+      "status": {
+        "planned": "Planned",
+        "inProgress": "In Progress",
+        "completed": "Completed",
+        "cancelled": "Cancelled"
+      },
+      "actions": {
+        "start": "Start",
+        "complete": "Complete",
+        "cancel": "Cancel"
+      },
+      "confirmDelete": "Are you sure you want to delete this tour?",
+      "confirmCancel": "Are you sure you want to cancel this tour?",
+      "deleteSuccess": "Tour deleted successfully",
+      "deleteError": "Failed to delete tour",
+      "startSuccess": "Tour started successfully",
+      "startError": "Failed to start tour",
+      "completeSuccess": "Tour completed successfully",
+      "completeError": "Failed to complete tour",
+      "cancelSuccess": "Tour cancelled successfully",
+      "cancelError": "Failed to cancel tour"
+    }
+  },
+  "settings": {
+    "theme": {
+      "toggle": "Toggle theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "label": "Theme"
+    },
+    "language": {
+      "label": "Language"
+    }
+  },
+  "roles": {
+    "OWNER": "Owner",
+    "ADMIN": "Administrator",
+    "DISPATCH_MANAGER": "Dispatch Manager",
+    "FLEET_MANAGER": "Fleet Manager",
+    "WAREHOUSE_MANAGER": "Warehouse Manager",
+    "DISPATCHER": "Dispatcher",
+    "PLANNER": "Planner",
+    "CLERK": "Clerk",
+    "DRIVER": "Driver",
+    "CUSTOMER_SERVICE": "Customer Service",
+    "CUSTOMER": "Customer",
+    "CARRIER": "Carrier",
+    "VIEWER": "Viewer",
+    "admin": "Administrator",
+    "manager": "Manager",
+    "driver": "Driver",
+    "viewer": "Viewer",
+    "descriptions": {
+      "OWNER": "Full control over the organization and all settings",
+      "ADMIN": "Manage users, settings, and system configuration",
+      "DISPATCH_MANAGER": "Lead the dispatch team and oversee all transport operations",
+      "FLEET_MANAGER": "Manage vehicles, maintenance, and fleet optimization",
+      "WAREHOUSE_MANAGER": "Manage warehouse inventory and cargo handling",
+      "DISPATCHER": "Plan and coordinate transport orders and routes",
+      "PLANNER": "Create and optimize tours and schedules",
+      "CLERK": "General administrative tasks and documentation",
+      "DRIVER": "Execute transports and deliveries",
+      "CUSTOMER_SERVICE": "Customer support and order processing",
+      "CUSTOMER": "Customer with access to own orders and shipment tracking",
+      "CARRIER": "External carrier for subcontracted orders",
+      "VIEWER": "Read-only access to selected information",
+      "admin": "Manage users and settings",
+      "manager": "Manage operations",
+      "driver": "Execute transports",
+      "viewer": "Read-only access"
+    }
+  },
+  "stammdaten": {
+    "tabs": {
+      "overview": "Overview",
+      "vehicles": "Vehicles",
+      "drivers": "Drivers",
+      "locations": "Locations",
+      "companies": "Companies",
+      "customers": "Customers",
+      "carriers": "Carriers"
+    },
+    "drivers": {
+      "title": "Drivers",
+      "description": "Manage your drivers",
+      "loading": "Loading drivers...",
+      "notFound": "Driver not found",
+      "addDriver": "Add Driver",
+      "search": "Search...",
+      "filterByStatus": "Filter by status",
+      "allStatuses": "All Statuses",
+      "noDrivers": "No Drivers",
+      "noDriversDescription": "No drivers found.",
+      "loadingDrivers": "Loading drivers...",
+      "createTitle": "Create New Driver",
+      "editTitle": "Edit Driver",
+      "employeeId": "Employee ID",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "status": "Status",
+      "licenses": "Licenses",
+      "currentVehicle": "Current Vehicle",
+      "actions": "Actions",
+      "save": "Save",
+      "cancel": "Cancel",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "table": {
+        "title": "Drivers",
+        "employeeId": "Employee ID",
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "status": "Status",
+        "licenses": "Licenses",
+        "currentVehicle": "Current Vehicle",
+        "addDriver": "Add Driver",
+        "search": "Search..."
+      },
+      "form": {
+        "createTitle": "Create New Driver",
+        "editTitle": "Edit Driver",
+        "employeeId": "Employee ID",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "phone": "Phone",
+        "status": "Status",
+        "requiredField": "This field is required",
+        "save": "Save",
+        "cancel": "Cancel"
+      },
+      "statuses": {
+        "AVAILABLE": "Available",
+        "ON_DUTY": "On Duty",
+        "OFF_DUTY": "Off Duty",
+        "ON_LEAVE": "On Leave"
+      }
+    },
+    "overview": {
+      "stats": {
+        "vehicles": {
+          "title": "Vehicles",
+          "subtitle": "104 available, 20 in use"
+        },
+        "drivers": {
+          "title": "Drivers",
+          "subtitle": "72 available, 17 in use"
+        },
+        "locations": {
+          "title": "Locations",
+          "subtitle": "24 depots, 10 warehouses"
+        },
+        "companies": {
+          "title": "Companies",
+          "subtitle": "Own companies"
+        },
+        "customers": {
+          "title": "Customers",
+          "subtitle": "378 active, 78 inactive"
+        },
+        "carriers": {
+          "title": "Carriers",
+          "subtitle": "15 active, 3 inactive"
+        }
+      }
+    },
+    "vehicles": {
+      "title": "Vehicles",
+      "description": "Manage your vehicle fleet",
+      "loading": "Loading vehicles...",
+      "notFound": "Vehicle not found",
+      "table": {
+        "registration": "Registration",
+        "type": "Type",
+        "makeModel": "Make/Model",
+        "status": "Status",
+        "driver": "Driver",
+        "location": "Location",
+        "actions": "Actions"
+      },
+      "types": {
+        "TRUCK": "Truck",
+        "TRAILER": "Trailer",
+        "TRACTOR": "Tractor"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "AVAILABLE": "Available",
+        "IN_USE": "In Use",
+        "INACTIVE": "Inactive",
+        "MAINTENANCE": "Maintenance",
+        "OUT_OF_SERVICE": "Out of Service",
+        "RETIRED": "Retired"
+      },
+      "filters": {
+        "searchPlaceholder": "Search registration, make or model...",
+        "type": "Type",
+        "allTypes": "All Types",
+        "status": "Status",
+        "allStatuses": "All Statuses"
+      },
+      "actions": {
+        "createNew": "New Vehicle",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "back": "Back",
+        "openMenu": "Open menu",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving...",
+        "create": "Create Vehicle"
+      },
+      "empty": {
+        "title": "No Vehicles",
+        "description": "No vehicles found. Create your first vehicle."
+      },
+      "new": {
+        "title": "Create New Vehicle",
+        "description": "Add a new vehicle to your fleet"
+      },
+      "edit": {
+        "title": "Edit Vehicle"
+      },
+      "details": {
+        "title": "Vehicle Details",
+        "sections": {
+          "basic": "Basic Information",
+          "capacity": "Capacity",
+          "assignment": "Assignment",
+          "maintenance": "Maintenance & Insurance",
+          "metadata": "Metadata"
+        },
+        "fields": {
+          "vehicleType": "Vehicle Type",
+          "licensePlate": "License Plate",
+          "registrationNumber": "Registration Number",
+          "make": "Make",
+          "model": "Model",
+          "year": "Year",
+          "vin": "Vehicle Identification Number",
+          "capacityWeight": "Weight",
+          "capacityVolume": "Volume",
+          "capacityPallets": "Pallets",
+          "currentLocation": "Current Location",
+          "assignedDriver": "Assigned Driver",
+          "status": "Status",
+          "maintenanceDue": "Maintenance Due",
+          "insuranceExpiry": "Insurance Expiry",
+          "createdAt": "Created At",
+          "updatedAt": "Updated At"
+        },
+        "units": {
+          "kg": "kg",
+          "m3": "m³",
+          "pallets": "pallets"
+        }
+      },
+      "form": {
+        "sections": {
+          "basic": "Basic Information",
+          "basicDescription": "Enter basic vehicle information",
+          "capacity": "Capacity",
+          "capacityDescription": "Vehicle load capacity",
+          "assignment": "Assignment",
+          "assignmentDescription": "Location and driver assignment",
+          "status": "Status & Maintenance",
+          "statusDescription": "Vehicle status and maintenance information"
+        },
+        "fields": {
+          "registrationNumber": "Registration Number",
+          "licensePlate": "License Plate",
+          "vehicleType": "Vehicle Type",
+          "make": "Make",
+          "model": "Model",
+          "year": "Year",
+          "vin": "Vehicle Identification Number (VIN)",
+          "capacityWeight": "Weight Capacity",
+          "capacityVolume": "Volume Capacity",
+          "capacityPallets": "Pallet Capacity",
+          "maxWeight": "Max Weight (kg)",
+          "maxVolume": "Max Volume (m³)",
+          "palletCapacity": "Pallet Capacity",
+          "loadingMeters": "Loading Meters",
+          "grossWeight": "Gross Weight (kg)",
+          "length": "Length (cm)",
+          "width": "Width (cm)",
+          "height": "Height (cm)",
+          "fuelType": "Fuel Type",
+          "emissionClass": "Emission Class",
+          "axleCount": "Axle Count",
+          "equipment": "Equipment",
+          "adr": "ADR Capable",
+          "tailLift": "Tail Lift",
+          "refrigeration": "Refrigeration",
+          "loadingSide": "Loading Side",
+          "couplingType": "Coupling Type",
+          "mileage": "Mileage (km)",
+          "currentLocation": "Current Location",
+          "assignedDriver": "Assigned Driver",
+          "status": "Status",
+          "maintenanceDue": "Maintenance Due",
+          "insuranceExpiry": "Insurance Expiry",
+          "inspectionExpiry": "Inspection Expiry",
+          "specialNotes": "Special Notes",
+          "driverNotes": "Driver Notes"
+        },
+        "placeholders": {
+          "selectDriver": "Select driver (optional)"
+        },
+        "hints": {
+          "driverSelection": "Leave empty if no driver is assigned yet"
+        },
+        "validation": {
+          "required": "This field is required",
+          "minYear": "Year must be after 1900",
+          "maxYear": "Year cannot be in the future"
+        },
+        "units": {
+          "kg": "in kilograms",
+          "m3": "in cubic meters",
+          "pallets": "number"
+        },
+        "types": {
+          "TRUCK": "Truck",
+          "TRAILER": "Trailer",
+          "TRACTOR": "Tractor"
+        },
+        "statuses": {
+          "AVAILABLE": "Available",
+          "IN_USE": "In Use",
+          "MAINTENANCE": "Maintenance",
+          "RETIRED": "Retired"
+        },
+        "actions": {
+          "cancel": "Cancel",
+          "save": "Save",
+          "saving": "Saving...",
+          "create": "Create Vehicle"
+        },
+        "draft": {
+          "restored": "Draft restored",
+          "restoredDescription": "Unsaved changes have been restored",
+          "cleared": "Draft cleared",
+          "clearedDescription": "Draft data has been removed",
+          "clearButton": "Clear Draft"
+        }
+      },
+      "wizard": {
+        "steps": {
+          "basic": {
+            "title": "Basic Info",
+            "description": "License plate & type"
+          },
+          "capacity": {
+            "title": "Capacity",
+            "description": "Load & dimensions"
+          },
+          "optional": {
+            "title": "Equipment",
+            "description": "Additional options"
+          },
+          "dates": {
+            "title": "Dates",
+            "description": "Deadlines & notes"
+          },
+          "review": {
+            "title": "Review",
+            "description": "Summary"
+          }
+        },
+        "vehicleTypes": {
+          "truck": "Truck",
+          "van": "Van",
+          "car": "Car",
+          "trailer": "Trailer",
+          "semiTrailer": "Semi-Trailer",
+          "flatbed": "Flatbed",
+          "refrigeratedTruck": "Refrigerated Truck",
+          "tanker": "Tanker",
+          "boxTruck": "Box Truck"
+        },
+        "optional": "Optional",
+        "vinHelp": "Must be exactly 17 characters",
+        "vinProgress": "characters - VIN must be exactly 17 characters",
+        "specialNotesPlaceholder": "Special notes about the vehicle (e.g., maintenance history, damage, etc.)",
+        "driverNotesPlaceholder": "Notes for drivers (e.g., operating instructions, special features)",
+        "edit": "Edit",
+        "next": "Next",
+        "previous": "Previous",
+        "cancel": "Cancel",
+        "saveDraft": "Save Draft",
+        "submit": "Create Vehicle",
+        "submitting": "Creating..."
+      },
+      "messages": {
+        "createSuccess": "Vehicle created successfully",
+        "createError": "Failed to create vehicle",
+        "updateSuccess": "Vehicle updated successfully",
+        "updateError": "Failed to update vehicle",
+        "deleteSuccess": "Vehicle deleted successfully",
+        "deleteError": "Failed to delete vehicle"
+      },
+      "deleteDialog": {
+        "title": "Delete Vehicle",
+        "description": "Are you sure you want to delete vehicle {registration}? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      }
+    },
+    "trailers": {
+      "title": "Trailers",
+      "description": "Manage your trailer fleet",
+      "loading": "Loading trailers...",
+      "notFound": "Trailer not found",
+      "table": {
+        "licensePlate": "License Plate",
+        "type": "Type",
+        "capacity": "Capacity",
+        "status": "Status",
+        "location": "Location",
+        "manufacturer": "Manufacturer",
+        "coupled": "Coupled",
+        "actions": "Actions"
+      },
+      "types": {
+        "SEMI_TRAILER": "Semi-Trailer",
+        "BOX_TRAILER": "Box Trailer",
+        "FLATBED": "Flatbed",
+        "REFRIGERATED": "Refrigerated",
+        "TANKER": "Tanker",
+        "CURTAINSIDE": "Curtainside",
+        "CURTAINSIDER": "Curtainsider"
+      },
+      "statuses": {
+        "AVAILABLE": "Available",
+        "IN_USE": "In Use",
+        "MAINTENANCE": "Maintenance",
+        "OUT_OF_SERVICE": "Out of Service",
+        "RETIRED": "Retired"
+      },
+      "filters": {
+        "searchPlaceholder": "Search license plate or type...",
+        "type": "Type",
+        "allTypes": "All Types",
+        "status": "Status",
+        "allStatuses": "All Statuses"
+      },
+      "actions": {
+        "createNew": "New Trailer",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "back": "Back",
+        "openMenu": "Open menu",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving...",
+        "create": "Create Trailer"
+      },
+      "empty": {
+        "title": "No Trailers",
+        "description": "No trailers found. Create your first trailer."
+      },
+      "new": {
+        "title": "Create New Trailer",
+        "description": "Add a new trailer to your fleet",
+        "formTitle": "Create New Trailer",
+        "formDescription": "Add a new trailer to your fleet"
+      },
+      "edit": {
+        "title": "Edit Trailer"
+      },
+      "details": {
+        "badges": {
+          "coupled": "Coupled",
+          "tailLift": "Tail Lift",
+          "sideLoading": "Side Loading",
+          "rearDoors": "Rear Doors"
+        },
+        "warnings": {
+          "requiresAttention": "Requires Attention"
+        },
+        "sections": {
+          "general": "General Information",
+          "specifications": "Specifications",
+          "features": "Features"
+        },
+        "subsections": {
+          "dimensions": "Dimensions",
+          "capacities": "Capacities",
+          "temperatureControl": "Temperature Control",
+          "loadingEquipment": "Loading Equipment"
+        },
+        "fields": {
+          "licensePlate": "License Plate",
+          "trailerType": "Trailer Type",
+          "manufacturer": "Manufacturer",
+          "model": "Model",
+          "year": "Year",
+          "couplingType": "Coupling Type",
+          "vin": "VIN",
+          "length": "Length",
+          "width": "Width",
+          "height": "Height",
+          "maxWeight": "Max Weight",
+          "maxVolume": "Max Volume",
+          "loadingMeters": "Loading Meters",
+          "palletCapacity": "Pallet Capacity",
+          "axleCount": "Axle Count",
+          "minTemp": "Min Temperature",
+          "maxTemp": "Max Temperature",
+          "tempZones": "Temperature Zones"
+        }
+      },
+      "form": {
+        "draft": {
+          "restored": "Draft restored",
+          "restoredDescription": "Unsaved changes have been restored",
+          "cleared": "Draft cleared",
+          "clearedDescription": "Draft data has been removed",
+          "clearButton": "Clear Draft"
+        },
+        "sections": {
+          "basic": "Basic Information",
+          "basicDescription": "Enter basic trailer information",
+          "specifications": "Specifications",
+          "specificationsDescription": "Technical specifications",
+          "features": "Features",
+          "featuresDescription": "Equipment and features",
+          "temperatureControl": "Temperature Control",
+          "loadingEquipment": "Loading Equipment",
+          "certifications": "Certifications",
+          "securityTracking": "Security & Tracking",
+          "documentation": "Documentation",
+          "documentationDescription": "Registration and inspection dates"
+        },
+        "fields": {
+          "licensePlate": "License Plate",
+          "trailerType": "Trailer Type",
+          "manufacturer": "Manufacturer",
+          "model": "Model",
+          "year": "Year",
+          "vin": "VIN",
+          "maxWeightKg": "Max Weight (kg)",
+          "maxVolumeM3": "Max Volume (m³)",
+          "innerLengthCm": "Inner Length (cm)",
+          "innerWidthCm": "Inner Width (cm)",
+          "innerHeightCm": "Inner Height (cm)",
+          "axleCount": "Axle Count",
+          "couplingType": "Coupling Type",
+          "hasRefrigeration": "Has Refrigeration",
+          "minTemperatureCelsius": "Min Temperature (°C)",
+          "maxTemperatureCelsius": "Max Temperature (°C)",
+          "hasTailLift": "Tail Lift",
+          "hasSideLoading": "Side Loading",
+          "isHazmatCertified": "Hazmat Certified",
+          "haccpCertified": "HACCP Certified",
+          "isFoodGrade": "Food Grade",
+          "gdpCompliant": "GDP Compliant",
+          "hasGpsTracking": "GPS Tracking",
+          "hasTelematics": "Telematics",
+          "registrationExpiry": "Registration Expiry",
+          "technicalInspectionExpiry": "Technical Inspection Expiry",
+          "externalTrailerId": "External Trailer ID",
+          "notes": "Notes",
+          "notesPlaceholder": "Additional notes about this trailer..."
+        },
+        "actions": {
+          "save": "Save Trailer",
+          "saving": "Saving...",
+          "cancel": "Cancel",
+          "create": "Create Trailer"
+        }
+      },
+      "messages": {
+        "createSuccess": "Trailer created successfully",
+        "createError": "Failed to create trailer",
+        "updateSuccess": "Trailer updated successfully",
+        "updateError": "Failed to update trailer",
+        "deleteSuccess": "Trailer deleted successfully",
+        "deleteError": "Failed to delete trailer"
+      },
+      "deleteDialog": {
+        "title": "Delete Trailer",
+        "description": "Are you sure you want to delete trailer {licensePlate}? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      }
+    },
+    "rateCards": {
+      "table": {
+        "title": "Rate Cards",
+        "addRateCard": "Add Rate Card",
+        "search": "Search...",
+        "filterByStatus": "Filter by status",
+        "allStatuses": "All Statuses",
+        "code": "Code",
+        "name": "Name",
+        "customer": "Customer",
+        "effectiveDates": "Effective Period",
+        "priority": "Priority",
+        "lines": "Lines",
+        "status": "Status",
+        "actions": "Actions",
+        "noRateCards": "No Rate Cards",
+        "noRateCardsDescription": "No rate cards found.",
+        "loadingRateCards": "Loading rate cards...",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "confirmDelete": "Are you sure you want to delete this rate card?",
+        "DRAFT": "Draft",
+        "ACTIVE": "Active",
+        "EXPIRED": "Expired",
+        "SUSPENDED": "Suspended",
+        "generalRate": "General Rate"
+      },
+      "details": {
+        "generalInfo": "General Information",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "customer": "Customer",
+        "effectiveDates": "Effective Period",
+        "currency": "Currency",
+        "priority": "Priority",
+        "status": "Status",
+        "created": "Created",
+        "updated": "Updated",
+        "approved": "Approved",
+        "rateLines": "Rate Lines",
+        "serviceType": "Service Type",
+        "calculationType": "Calculation Type",
+        "zones": "Zones",
+        "baseRate": "Base Rate",
+        "surcharges": "Surcharges",
+        "weekend": "Weekend",
+        "holiday": "Holiday",
+        "night": "Night",
+        "edit": "Edit",
+        "generalRate": "General Rate",
+        "loading": "Loading...",
+        "error": "Error loading",
+        "noLines": "No rate lines",
+        "DRAFT": "Draft",
+        "ACTIVE": "Active",
+        "EXPIRED": "Expired",
+        "SUSPENDED": "Suspended"
+      },
+      "calculator": {
+        "title": "Price Calculation",
+        "description": "Calculate prices based on rate cards",
+        "originZone": "Origin Zone",
+        "destinationZone": "Destination Zone",
+        "serviceType": "Service Type",
+        "calculationType": "Calculation Type",
+        "distance": "Distance (km)",
+        "weight": "Weight (kg)",
+        "volume": "Volume (m³)",
+        "pallets": "Pallets",
+        "calculate": "Calculate",
+        "calculating": "Calculating...",
+        "baseAmount": "Base Amount",
+        "surcharges": "Surcharges",
+        "total": "Total",
+        "appliedRateCard": "Applied Rate Card",
+        "noResult": "No price calculation available",
+        "selectZone": "Select zone",
+        "STANDARD": "Standard",
+        "FULL_TRUCK_LOAD": "Full Truck Load",
+        "PART_LOAD": "Part Load",
+        "EXPRESS": "Express",
+        "SPECIAL_TRANSPORT": "Special Transport",
+        "REFRIGERATED": "Refrigerated",
+        "HAZMAT": "Hazmat",
+        "FIXED": "Fixed",
+        "PER_KM": "Per Kilometer",
+        "PER_HOUR": "Per Hour",
+        "PER_TON": "Per Ton",
+        "PER_PALLET": "Per Pallet",
+        "PER_M3": "Per m³"
+      },
+      "form": {
+        "generalInfo": "General Information",
+        "code": "Code",
+        "name": "Name",
+        "description": "Description",
+        "customer": "Customer (optional)",
+        "effectiveFrom": "Effective From",
+        "effectiveTo": "Effective To (optional)",
+        "currency": "Currency",
+        "priority": "Priority",
+        "rateLines": "Rate Lines",
+        "addLine": "Add Line",
+        "removeLine": "Remove",
+        "serviceType": "Service Type",
+        "calculationType": "Calculation Type",
+        "vehicleType": "Vehicle Type (optional)",
+        "originZone": "Origin Zone (optional)",
+        "destinationZone": "Destination Zone (optional)",
+        "baseRate": "Base Rate",
+        "additionalRate": "Additional Rate",
+        "includedUnits": "Included Units",
+        "surchargePercentage": "Surcharge %",
+        "weekendSurcharge": "Weekend Surcharge",
+        "holidaySurcharge": "Holiday Surcharge",
+        "nightSurcharge": "Night Surcharge",
+        "fuelSurcharge": "Fuel Surcharge Applicable",
+        "tollPassThrough": "Toll Pass Through",
+        "conditions": "Conditions",
+        "save": "Save",
+        "cancel": "Cancel",
+        "selectZone": "Select zone",
+        "generalRate": "General Rate Card"
+      },
+      "page": {
+        "newTitle": "New Rate Card",
+        "newDescription": "Create a new rate card",
+        "editTitle": "Edit Rate Card",
+        "editDescription": "Edit the rate card",
+        "loading": "Loading..."
+      }
+    },
+    "operatingHours": {
+      "form": {
+        "title": "Create Operating Hours",
+        "entityType": "Entity Type",
+        "entityId": "Entity ID",
+        "copyFromMonday": "Copy from Monday",
+        "save": "Save",
+        "saving": "Saving...",
+        "closed": "Closed",
+        "openTime": "Open Time",
+        "closeTime": "Close Time",
+        "breakStart": "Break Start",
+        "breakEnd": "Break End",
+        "capacity": "Capacity (Trucks/Hour)",
+        "advanceBooking": "Advance Booking (Hours)",
+        "serviceTypes": "Service Types",
+        "selectEntityType": "Select Entity Type",
+        "created": "Operating hours created"
+      },
+      "table": {
+        "title": "Operating Hours",
+        "addOperatingHours": "Add Operating Hours",
+        "search": "Search...",
+        "filterByEntity": "Filter by entity",
+        "allEntities": "All Entities",
+        "entity": "Entity",
+        "day": "Day",
+        "openTime": "Open Time",
+        "closeTime": "Close Time",
+        "capacity": "Capacity",
+        "serviceTypes": "Service Types",
+        "status": "Status",
+        "actions": "Actions",
+        "noOperatingHours": "No Operating Hours",
+        "noOperatingHoursDescription": "No operating hours found.",
+        "loadingOperatingHours": "Loading operating hours...",
+        "open": "Open",
+        "closed": "Closed",
+        "trucksPerHour": "Trucks/Hour"
+      },
+      "calendar": {
+        "weeklySchedule": "Weekly Schedule",
+        "closed": "Closed",
+        "open": "Open",
+        "break": "Break",
+        "capacity": "Capacity",
+        "trucksPerHour": "Trucks/Hour",
+        "advanceBooking": "Advance Booking",
+        "hours": "Hours"
+      },
+      "exceptions": {
+        "title": "Manage Exceptions",
+        "description": "Define holidays, closures, or modified operating hours",
+        "addException": "Add Exception",
+        "date": "Date",
+        "type": "Type",
+        "reason": "Reason",
+        "openTime": "Open Time",
+        "closeTime": "Close Time",
+        "actions": "Actions",
+        "noExceptions": "No exceptions defined",
+        "creating": "Creating...",
+        "create": "Create",
+        "delete": "Delete",
+        "closed": "Closed",
+        "open": "Open",
+        "CLOSED": "Closed",
+        "MODIFIED_HOURS": "Modified Hours",
+        "HOLIDAY": "Holiday",
+        "selectType": "Select Type",
+        "exceptionCreated": "Exception created",
+        "exceptionDeleted": "Exception deleted"
+      },
+      "availability": {
+        "title": "Check Availability",
+        "description": "Check if a time slot is available for delivery or pickup",
+        "date": "Date",
+        "time": "Time",
+        "serviceType": "Service Type",
+        "checkAvailability": "Check Availability",
+        "checking": "Checking...",
+        "available": "Available",
+        "notAvailable": "Not Available",
+        "availableDescription": "The selected time slot is available",
+        "notAvailableDescription": "The selected time slot is not available",
+        "reason": "Reason",
+        "nextAvailableSlot": "Next Available Slot",
+        "selectServiceType": "Select Service Type"
+      },
+      "details": {
+        "title": "Operating Hours Details",
+        "entity": "Entity",
+        "entityType": "Entity Type",
+        "edit": "Edit",
+        "loading": "Loading...",
+        "error": "Error loading operating hours"
+      },
+      "days": {
+        "MONDAY": "Monday",
+        "TUESDAY": "Tuesday",
+        "WEDNESDAY": "Wednesday",
+        "THURSDAY": "Thursday",
+        "FRIDAY": "Friday",
+        "SATURDAY": "Saturday",
+        "SUNDAY": "Sunday"
+      },
+      "serviceTypes": {
+        "DELIVERY": "Delivery",
+        "PICKUP": "Pickup",
+        "BOTH": "Both"
+      },
+      "entityTypes": {
+        "LOCATION": "Location",
+        "CUSTOMER": "Customer",
+        "DEPOT": "Depot",
+        "WAREHOUSE": "Warehouse"
+      }
+    },
+    "equipmentMaintenance": {
+      "title": "Maintenance Management",
+      "description": "Manage equipment maintenance schedules",
+      "loading": "Loading maintenance records...",
+      "notFound": "Maintenance not found",
+      "createNew": "New Maintenance",
+      "table": {
+        "equipment": "Equipment",
+        "type": "Type",
+        "scheduledDate": "Scheduled Date",
+        "completedDate": "Completed Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "types": {
+        "ROUTINE_SERVICE": "Routine Service",
+        "OIL_CHANGE": "Oil Change",
+        "TIRE_REPLACEMENT": "Tire Replacement",
+        "BRAKE_SERVICE": "Brake Service",
+        "ENGINE_REPAIR": "Engine Repair",
+        "TRANSMISSION_REPAIR": "Transmission Repair",
+        "ELECTRICAL_REPAIR": "Electrical Repair",
+        "BODY_REPAIR": "Body Repair",
+        "INSPECTION": "Inspection",
+        "ANNUAL_INSPECTION": "Annual Inspection",
+        "TUV_INSPECTION": "TÜV Inspection",
+        "EMISSIONS_TEST": "Emissions Test",
+        "COOLANT_SERVICE": "Coolant Service",
+        "AIR_FILTER_REPLACEMENT": "Air Filter Replacement",
+        "BATTERY_REPLACEMENT": "Battery Replacement",
+        "SUSPENSION_REPAIR": "Suspension Repair",
+        "EXHAUST_REPAIR": "Exhaust Repair",
+        "WINDSHIELD_REPLACEMENT": "Windshield Replacement",
+        "PAINT_WORK": "Paint Work",
+        "OTHER": "Other"
+      },
+      "statuses": {
+        "SCHEDULED": "Scheduled",
+        "IN_PROGRESS": "In Progress",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled",
+        "OVERDUE": "Overdue",
+        "PENDING_APPROVAL": "Pending Approval"
+      },
+      "filters": {
+        "searchPlaceholder": "Search equipment name...",
+        "type": "Type",
+        "allTypes": "All Types",
+        "status": "Status",
+        "allStatuses": "All Statuses"
+      },
+      "actions": {
+        "createNew": "New Maintenance",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "back": "Back",
+        "openMenu": "Open menu",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving...",
+        "create": "Create Maintenance",
+        "creating": "Creating...",
+        "updating": "Updating..."
+      },
+      "empty": {
+        "title": "No Maintenance Records",
+        "description": "No maintenance records found. Create your first maintenance entry."
+      },
+      "new": {
+        "title": "Create New Maintenance",
+        "description": "Schedule new equipment maintenance"
+      },
+      "edit": {
+        "title": "Edit Maintenance"
+      },
+      "details": {
+        "title": "Maintenance Details",
+        "equipmentInfo": "Vehicle/Trailer",
+        "maintenanceInfo": "Maintenance Information",
+        "costInfo": "Cost & Mileage",
+        "statusInfo": "Status & Schedule",
+        "additionalInfo": "Additional Information",
+        "equipment": "Equipment",
+        "equipmentType": "Type",
+        "vehicle": "Vehicle",
+        "trailer": "Trailer",
+        "maintenanceType": "Maintenance Type",
+        "status": "Status",
+        "scheduledDate": "Scheduled for",
+        "completedDate": "Completed on",
+        "nextServiceDate": "Next Service",
+        "mileageKm": "Mileage",
+        "cost": "Cost",
+        "totalCost": "Total Cost",
+        "isOverdue": "Overdue",
+        "isCompleted": "Completed",
+        "daysSinceScheduled": "Days since scheduled",
+        "daysUntilScheduled": "Days until scheduled",
+        "notes": "Notes",
+        "noNotes": "No notes available",
+        "createdAt": "Created at",
+        "updatedAt": "Updated at",
+        "createdBy": "Created by",
+        "updatedBy": "Updated by"
+      },
+      "form": {
+        "title": "Maintenance",
+        "createTitle": "Create New Maintenance",
+        "editTitle": "Edit Maintenance",
+        "equipmentInfo": "Vehicle/Trailer",
+        "maintenanceInfo": "Maintenance Information",
+        "costInfo": "Cost & Mileage",
+        "equipmentType": "Type",
+        "vehicle": "Vehicle",
+        "trailer": "Trailer",
+        "selectEquipment": "Select Vehicle/Trailer",
+        "selectVehicle": "Select Vehicle",
+        "selectTrailer": "Select Trailer",
+        "maintenanceType": "Maintenance Type",
+        "selectType": "Select Type",
+        "scheduledDate": "Scheduled Date",
+        "completedDate": "Completed Date",
+        "nextServiceDate": "Next Service Date",
+        "status": "Status",
+        "selectStatus": "Select Status",
+        "mileageKm": "Mileage (km)",
+        "cost": "Cost (EUR)",
+        "notes": "Notes",
+        "save": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating...",
+        "required": "This field is required",
+        "equipmentRequired": "Vehicle or trailer must be selected"
+      },
+      "list": {
+        "title": "Maintenance Management",
+        "createNew": "New Maintenance",
+        "deleteTitle": "Delete Maintenance",
+        "deleteDescription": "Are you sure you want to delete the maintenance for {equipment}? This action cannot be undone.",
+        "deleteSuccess": "Maintenance deleted successfully",
+        "deleteError": "Error deleting maintenance",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "page": {
+        "back": "Back",
+        "edit": "Edit",
+        "loading": "Loading...",
+        "notFound": "Maintenance not found"
+      },
+      "messages": {
+        "createSuccess": "Maintenance created",
+        "createError": "Error saving maintenance",
+        "updateSuccess": "Maintenance updated",
+        "updateError": "Error saving maintenance",
+        "deleteSuccess": "Maintenance record deleted successfully",
+        "deleteError": "Failed to delete maintenance record"
+      },
+      "deleteDialog": {
+        "title": "Delete Maintenance Record",
+        "description": "Are you sure you want to delete this maintenance record? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      }
+    },
+    "carriers": {
+      "title": "Carriers",
+      "description": "Manage your carriers and subcontractors",
+      "loading": "Loading carriers...",
+      "notFound": "Carrier not found",
+      "table": {
+        "carrierCode": "Code",
+        "companyName": "Company",
+        "serviceTypes": "Services",
+        "regions": "Regions",
+        "onTimePercent": "On-Time %",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "PENDING_APPROVAL": "Pending Approval",
+        "SUSPENDED": "Suspended",
+        "INACTIVE": "Inactive"
+      },
+      "serviceTypes": {
+        "FULL_TRUCK_LOAD": "Full Truck Load",
+        "PART_LOAD": "Part Load",
+        "EXPRESS": "Express",
+        "SPECIAL_TRANSPORT": "Special Transport",
+        "REFRIGERATED": "Refrigerated",
+        "HAZMAT": "Hazmat"
+      },
+      "qualifications": {
+        "ADR": "ADR (Hazmat)",
+        "HACCP": "HACCP (Food)",
+        "GDP": "GDP (Pharma)",
+        "ANIMAL_TRANSPORT": "Animal Transport",
+        "ISO_9001": "ISO 9001",
+        "ISO_14001": "ISO 14001"
+      },
+      "filters": {
+        "searchPlaceholder": "Search...",
+        "filterByStatus": "Filter by status",
+        "filterByService": "Filter by service",
+        "allStatuses": "All Statuses",
+        "allServices": "All Services"
+      },
+      "actions": {
+        "createNew": "Add Carrier",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "back": "Back",
+        "openMenu": "Open menu",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "empty": {
+        "title": "No Carriers",
+        "description": "No carriers found."
+      },
+      "new": {
+        "title": "New Carrier",
+        "description": "Create a new carrier"
+      },
+      "edit": {
+        "title": "Edit Carrier"
+      },
+      "details": {
+        "title": "Carrier Details",
+        "basicInfo": "Basic Information",
+        "carrierCode": "Code",
+        "companyName": "Company",
+        "taxId": "Tax ID",
+        "vatId": "VAT ID",
+        "status": "Status",
+        "address": "Address",
+        "contacts": "Contacts",
+        "primaryContact": "Primary Contact",
+        "services": "Services",
+        "regions": "Regions",
+        "rateCard": "Rates",
+        "perKm": "per km",
+        "perHour": "per hour",
+        "baseRate": "Base Rate",
+        "insurance": "Insurance",
+        "coverage": "Coverage",
+        "expiryDate": "Expiry Date",
+        "provider": "Provider",
+        "policyNumber": "Policy Number",
+        "qualifications": "Qualifications",
+        "noData": "Not specified",
+        "noDataSubtle": "Not specified",
+        "noEntries": "No entries available",
+        "expiresOn": "Expires on"
+      },
+      "form": {
+        "sections": {
+          "basicInfo": "Basic Information",
+          "basicInfoDesc": "Basic carrier information",
+          "address": "Address",
+          "contacts": "Contacts",
+          "contactsDesc": "Contact persons",
+          "services": "Services",
+          "servicesDesc": "Offered transport services",
+          "regions": "Regions",
+          "regionsDesc": "Served areas (comma-separated)",
+          "rateCard": "Rates",
+          "rateCardDesc": "Pricing",
+          "insurance": "Insurance",
+          "insuranceDesc": "Insurance information",
+          "qualifications": "Qualifications",
+          "qualificationsDesc": "Certifications and qualifications"
+        },
+        "fields": {
+          "carrierCode": "Carrier Code",
+          "companyName": "Company Name",
+          "taxId": "Tax ID",
+          "vatId": "VAT ID",
+          "street": "Street",
+          "city": "City",
+          "postalCode": "Postal Code",
+          "country": "Country",
+          "contactName": "Name",
+          "contactRole": "Role",
+          "contactEmail": "Email",
+          "contactPhone": "Phone",
+          "isPrimary": "Primary Contact",
+          "addContact": "Add Contact",
+          "perKm": "Price per km (EUR)",
+          "perHour": "Price per hour (EUR)",
+          "baseRate": "Base rate (EUR)",
+          "liabilityCoverage": "Coverage amount (EUR)",
+          "expiryDate": "Expiry Date",
+          "provider": "Provider",
+          "policyNumber": "Policy Number"
+        }
+      },
+      "fleet": {
+        "title": "Fleet",
+        "description": "Carrier's vehicles",
+        "totalVehicles": "Total",
+        "vehicleType": "Vehicle Type",
+        "count": "Count",
+        "noFleetData": "No fleet data available",
+        "loading": "Loading fleet data..."
+      },
+      "performance": {
+        "title": "Performance Metrics",
+        "description": "Performance history for the last 12 months",
+        "currentMetrics": "Current Metrics",
+        "onTimeDelivery": "On-Time Delivery",
+        "damageRate": "Damage Rate",
+        "satisfaction": "Customer Satisfaction",
+        "totalTrips": "Total Trips",
+        "totalDistance": "Total Distance",
+        "history": "History",
+        "month": "Month",
+        "onTime": "On-Time",
+        "damage": "Damage",
+        "trips": "Trips",
+        "noData": "No performance data available",
+        "loading": "Loading performance data...",
+        "km": "km"
+      },
+      "messages": {
+        "createSuccess": "Carrier Created",
+        "createSuccessMessage": "The carrier was created successfully.",
+        "createError": "Error",
+        "updateSuccess": "Carrier Updated",
+        "updateSuccessMessage": "The carrier was updated successfully.",
+        "updateError": "Error",
+        "updateErrorMessage": "An error occurred while updating the carrier.",
+        "createErrorMessage": "An error occurred while creating the carrier.",
+        "deleteTitle": "Carrier Deleted",
+        "deleteMessage": "The carrier was deleted successfully.",
+        "deleteError": "Delete Error",
+        "deleteErrorMessage": "An error occurred while deleting the carrier.",
+        "confirmDelete": "Are you sure you want to delete this carrier?"
+      }
+    },
+    "companies": {
+      "title": "Company Master Data",
+      "description": "Manage your companies and organizations",
+      "loading": "Loading companies...",
+      "notFound": "Company not found",
+      "addNew": "New Company",
+      "search": "Search by name, tax ID or VAT ID...",
+      "createTitle": "Create New Company",
+      "editTitle": "Edit Company",
+      "edit": "Edit",
+      "view": "View",
+      "delete": "Delete",
+      "deleteTitle": "Delete Company",
+      "deleteDescription": "Are you sure you want to delete this company? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete",
+      "save": "Save",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "noData": "No companies found",
+      "companyInfo": "Company Information",
+      "name": "Company Name",
+      "legalForm": "Legal Form",
+      "taxId": "Tax ID",
+      "taxIdPlaceholder": "DE123456789",
+      "vatId": "VAT ID",
+      "vatIdPlaceholder": "DE987654321",
+      "headquarters": "Headquarters",
+      "street": "Street",
+      "houseNumber": "House Number",
+      "postalCode": "Postal Code",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "billingAddressLabel": "Different Billing Address",
+      "billingAddress": "Billing Address",
+      "bankDetails": "Bank Details",
+      "iban": "IBAN",
+      "ibanPlaceholder": "DE89370400440532013000",
+      "bic": "BIC",
+      "bicPlaceholder": "COBADEFFXXX",
+      "bankName": "Bank Name",
+      "accountHolder": "Account Holder",
+      "settings": "Settings",
+      "currency": "Currency",
+      "timezone": "Timezone",
+      "language": "Language",
+      "selectLegalForm": "Select legal form",
+      "selectCurrency": "Select currency",
+      "selectTimezone": "Select timezone",
+      "selectLanguage": "Select language",
+      "contacts": "Contact Persons",
+      "actions": "Actions",
+      "legalForms": {
+        "GMBH": "GmbH",
+        "AG": "AG",
+        "KG": "KG",
+        "OHG": "OHG",
+        "GMBH_CO_KG": "GmbH & Co. KG",
+        "UG": "UG (limited liability)",
+        "EINZELUNTERNEHMEN": "Sole Proprietorship",
+        "GBMBH": "Non-profit GmbH"
+      },
+      "contactsSection": {
+        "title": "Contact Persons",
+        "addContact": "Add Contact",
+        "editContact": "Edit Contact",
+        "name": "Name",
+        "position": "Position",
+        "email": "Email",
+        "phone": "Phone",
+        "primary": "Primary Contact",
+        "save": "Save",
+        "cancel": "Cancel",
+        "noContacts": "No contacts available"
+      },
+      "requiredField": "This field is required"
+    },
+    "locations": {
+      "title": "Locations",
+      "description": "Manage your locations and branches",
+      "loading": "Loading locations...",
+      "notFound": "Location not found",
+      "addLocation": "Add Location",
+      "search": "Search...",
+      "filterByType": "Filter by type",
+      "allTypes": "All Types",
+      "noLocations": "No Locations",
+      "noLocationsDescription": "No locations found.",
+      "loadingLocations": "Loading locations...",
+      "createTitle": "Create New Location",
+      "editTitle": "Edit Location",
+      "basicInfo": "Basic Information",
+      "code": "Location Code",
+      "name": "Name",
+      "type": "Type",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "addressInfo": "Address",
+      "street": "Street",
+      "city": "City",
+      "postalCode": "Postal Code",
+      "country": "Country",
+      "coordinates": "Coordinates",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "geocode": "Get Coordinates",
+      "geocoding": "Geocoding...",
+      "contactInfo": "Contact Information",
+      "noContact": "No contact information",
+      "contactName": "Name",
+      "contactPhone": "Phone",
+      "contactEmail": "Email",
+      "capacityInfo": "Capacity",
+      "maxVehicles": "Max. Vehicles",
+      "maxWeight": "Max. Weight",
+      "maxVolume": "Max. Volume",
+      "maxPallets": "Max. Pallets",
+      "noCapacity": "No capacity information",
+      "save": "Save",
+      "cancel": "Cancel",
+      "creating": "Creating...",
+      "updating": "Updating...",
+      "edit": "Edit",
+      "back": "Back",
+      "actions": "Actions",
+      "contact": "Contact",
+      "requiredField": "This field is required",
+      "invalidCoordinates": "Invalid coordinates",
+      "geocodeError": "Address not found",
+      "loadingMap": "Loading map...",
+      "dragHint": "Drag marker to change position",
+      "types": {
+        "WAREHOUSE": "Warehouse",
+        "DEPOT": "Depot",
+        "CUSTOMER": "Customer",
+        "SUPPLIER": "Supplier"
+      },
+      "form": {
+        "createTitle": "Create New Location",
+        "editTitle": "Edit Location",
+        "basicInfo": "Basic Information",
+        "code": "Location Code",
+        "name": "Name",
+        "type": "Type",
+        "addressInfo": "Address",
+        "street": "Street",
+        "city": "City",
+        "postalCode": "Postal Code",
+        "country": "Country",
+        "coordinates": "Coordinates",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "geocode": "Get Coordinates",
+        "geocoding": "Geocoding...",
+        "contactInfo": "Contact Information",
+        "contactName": "Name",
+        "contactPhone": "Phone",
+        "contactEmail": "Email",
+        "capacityInfo": "Capacity",
+        "maxVehicles": "Max. Vehicles",
+        "maxWeight": "Max. Weight (kg)",
+        "maxVolume": "Max. Volume (m³)",
+        "maxPallets": "Max. Pallets",
+        "save": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating...",
+        "requiredField": "This field is required",
+        "invalidCoordinates": "Invalid coordinates",
+        "geocodeError": "Address not found"
+      },
+      "page": {
+        "back": "Back",
+        "loading": "Loading location...",
+        "notFound": "Location Not Found",
+        "notFoundDescription": "The requested location was not found."
+      }
+    },
+    "customers": {
+      "title": "Customers",
+      "description": "Manage your customers",
+      "loading": "Loading customers...",
+      "notFound": "Customer not found",
+      "form": {
+        "title": "Customer",
+        "createTitle": "Create New Customer",
+        "editTitle": "Edit Customer",
+        "generalInfo": "General Information",
+        "addressInfo": "Address Information",
+        "paymentInfo": "Payment Information",
+        "contactInfo": "Contact Information",
+        "customerType": "Customer Type",
+        "name": "Name",
+        "companyName": "Company Name",
+        "taxId": "Tax ID",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "street": "Street",
+        "city": "City",
+        "postalCode": "Postal Code",
+        "country": "Country",
+        "state": "State",
+        "useDifferentBillingAddress": "Use Different Billing Address",
+        "billingAddress": "Billing Address",
+        "paymentTerms": "Payment Terms",
+        "creditLimit": "Credit Limit",
+        "contactName": "Contact Name",
+        "contactEmail": "Email",
+        "contactPhone": "Phone",
+        "portalAccess": "Enable Portal Access",
+        "save": "Save",
+        "cancel": "Cancel",
+        "creating": "Creating...",
+        "updating": "Updating...",
+        "required": "This field is required"
+      },
+      "table": {
+        "title": "Customers",
+        "addCustomer": "Add Customer",
+        "search": "Search...",
+        "filterByType": "Filter by type",
+        "filterByStatus": "Filter by status",
+        "allTypes": "All Types",
+        "allStatuses": "All Statuses",
+        "customerNumber": "Customer #",
+        "name": "Name",
+        "type": "Type",
+        "city": "City",
+        "paymentTerms": "Payment Terms",
+        "balance": "Balance",
+        "status": "Status",
+        "actions": "Actions",
+        "noCustomers": "No Customers",
+        "noCustomersDescription": "No customers found.",
+        "loadingCustomers": "Loading customers...",
+        "balanceOk": "OK",
+        "balanceWarning": "Warning",
+        "balanceOverLimit": "Over Limit"
+      },
+      "details": {
+        "title": "Customer Details",
+        "edit": "Edit",
+        "generalInfo": "General Information",
+        "addressInfo": "Address Information",
+        "contactInfo": "Contact Information",
+        "paymentInfo": "Payment Information",
+        "customerNumber": "Customer Number",
+        "name": "Name",
+        "type": "Type",
+        "status": "Status",
+        "companyName": "Company Name",
+        "taxId": "Tax ID",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "mainAddress": "Main Address",
+        "billingAddress": "Billing Address",
+        "street": "Street",
+        "city": "City",
+        "postalCode": "Postal Code",
+        "country": "Country",
+        "state": "State",
+        "contacts": "Contacts",
+        "contactName": "Name",
+        "contactEmail": "Email",
+        "contactPhone": "Phone",
+        "contactType": "Type",
+        "noContacts": "No contacts available",
+        "paymentTerms": "Payment Terms",
+        "creditLimit": "Credit Limit",
+        "portalAccess": "Portal Access",
+        "enabled": "Enabled",
+        "disabled": "Disabled"
+      },
+      "history": {
+        "balanceTitle": "Balance",
+        "ordersTitle": "Orders",
+        "currentBalance": "Current Balance",
+        "creditLimit": "Credit Limit",
+        "availableCredit": "Available Credit",
+        "overdueAmount": "Overdue",
+        "orderNumber": "Order #",
+        "orderDate": "Order Date",
+        "deliveryDate": "Delivery Date",
+        "status": "Status",
+        "amount": "Amount",
+        "paid": "Paid",
+        "unpaid": "Unpaid",
+        "noOrders": "No Orders",
+        "noOrdersDescription": "This customer has not placed any orders yet.",
+        "loadingOrders": "Loading orders...",
+        "balanceOk": "OK",
+        "balanceWarning": "Warning",
+        "balanceOverLimit": "Over Limit"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "BLOCKED": "Blocked"
+      },
+      "types": {
+        "BUSINESS": "Business",
+        "PRIVATE": "Private"
+      },
+      "paymentTermsOptions": {
+        "NET_30": "Net 30",
+        "NET_60": "Net 60",
+        "NET_90": "Net 90",
+        "PREPAID": "Prepaid",
+        "COD": "COD"
+      },
+      "contactTypes": {
+        "BILLING": "Billing",
+        "SHIPPING": "Shipping",
+        "GENERAL": "General"
+      }
+    },
+    "products": {
+      "title": "Product Catalog",
+      "description": "Manage products and inventory",
+      "loading": "Loading products...",
+      "notFound": "Product not found",
+      "table": {
+        "sku": "SKU",
+        "name": "Name",
+        "category": "Category",
+        "price": "Price",
+        "stock": "Stock",
+        "status": "Status",
+        "actions": "Actions",
+        "hazmat": "Hazmat",
+        "tempControl": "Temp Control",
+        "weight": "Weight",
+        "volume": "Volume"
+      },
+      "search": {
+        "placeholder": "Search products..."
+      },
+      "categories": {
+        "title": "Categories",
+        "loading": "Loading categories...",
+        "clearFilter": "Clear Filter",
+        "empty": "No categories available",
+        "allCategories": "All Categories"
+      },
+      "statuses": {
+        "ACTIVE": "Active",
+        "INACTIVE": "Inactive",
+        "OUT_OF_STOCK": "Out of Stock",
+        "DISCONTINUED": "Discontinued"
+      },
+      "filters": {
+        "searchPlaceholder": "Search SKU or product name...",
+        "category": "Category",
+        "allCategories": "All Categories",
+        "status": "Status",
+        "allStatuses": "All Statuses"
+      },
+      "actions": {
+        "createNew": "New Product",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete",
+        "back": "Back",
+        "openMenu": "Open menu",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving...",
+        "create": "Create Product",
+        "manageCategories": "Manage Categories"
+      },
+      "empty": {
+        "title": "No Products",
+        "description": "No products found. Create your first product."
+      },
+      "new": {
+        "title": "Create New Product",
+        "description": "Add a new product to the catalog"
+      },
+      "edit": {
+        "title": "Edit Product"
+      },
+      "details": {
+        "alerts": {
+          "hazmat": "Hazardous Material",
+          "refrigeration": "Temperature Control Required"
+        },
+        "sections": {
+          "general": "General Information",
+          "dimensions": "Dimensions & Weight",
+          "attributes": "Product Attributes",
+          "handlingInstructions": "Handling Instructions"
+        },
+        "fields": {
+          "productCode": "Product Code",
+          "productName": "Product Name",
+          "description": "Description",
+          "category": "Category",
+          "status": "Status",
+          "unitOfMeasure": "Unit of Measure",
+          "manufacturer": "Manufacturer",
+          "countryOfOrigin": "Country of Origin",
+          "weight": "Weight",
+          "volume": "Volume",
+          "length": "Length",
+          "width": "Width",
+          "height": "Height",
+          "stackable": "Stackable",
+          "maxStackHeight": "Max Stack Height"
+        },
+        "labels": {
+          "yes": "Yes",
+          "no": "No"
+        }
+      },
+      "form": {
+        "tabs": {
+          "general": "General",
+          "dimensions": "Dimensions",
+          "hazmat": "Hazmat",
+          "attributes": "Attributes"
+        },
+        "sections": {
+          "basicInfo": "Basic Information",
+          "dimensions": "Dimensions & Weight",
+          "temperature": "Temperature Requirements",
+          "hazmat": "Hazmat Information",
+          "hazmatDescription": "Dangerous goods classification"
+        },
+        "fields": {
+          "productCode": "Product Code",
+          "productName": "Product Name",
+          "description": "Description",
+          "unitOfMeasure": "Unit of Measure",
+          "manufacturer": "Manufacturer",
+          "weightKg": "Weight (kg)",
+          "volumeM3": "Volume (m³)",
+          "lengthCm": "Length (cm)",
+          "widthCm": "Width (cm)",
+          "heightCm": "Height (cm)",
+          "stackable": "Stackable",
+          "maxStackHeight": "Max Stack Height",
+          "requiresRefrigeration": "Requires Refrigeration",
+          "temperatureMin": "Min Temperature (°C)",
+          "temperatureMax": "Max Temperature (°C)",
+          "isHazmat": "Hazardous Material",
+          "hazmatClass": "Hazmat Class",
+          "unNumber": "UN Number",
+          "hsCode": "HS Code"
+        },
+        "actions": {
+          "save": "Save Product",
+          "saving": "Saving..."
+        }
+      },
+      "messages": {
+        "createSuccess": "Product created successfully",
+        "createError": "Failed to create product",
+        "updateSuccess": "Product updated successfully",
+        "updateError": "Failed to update product",
+        "deleteSuccess": "Product deleted successfully",
+        "deleteError": "Failed to delete product"
+      },
+      "deleteDialog": {
+        "title": "Delete Product",
+        "description": "Are you sure you want to delete product {name}? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "attributes": {
+        "title": "Product Attributes",
+        "add": "Add Attribute",
+        "empty": "No attributes defined",
+        "name": "Attribute Name",
+        "value": "Value",
+        "type": "Type",
+        "namePlaceholder": "e.g. Color",
+        "valuePlaceholder": "e.g. Blue",
+        "types": {
+          "string": "Text",
+          "number": "Number",
+          "boolean": "Yes/No",
+          "date": "Date"
+        }
+      },
+      "categoryManager": {
+        "title": "Add New Category",
+        "fields": {
+          "categoryCode": "Category Code",
+          "categoryName": "Category Name",
+          "description": "Description",
+          "parentCategory": "Parent Category",
+          "parentCategoryPlaceholder": "Select parent category (optional)",
+          "noParent": "No Parent (Top Level)",
+          "sortOrder": "Sort Order"
+        },
+        "actions": {
+          "create": "Create Category",
+          "creating": "Creating..."
+        }
+      }
+    }
+  },
+  "administration": {
+    "roles": {
+      "title": "Role Management",
+      "subtitle": "Manage roles and permissions for your organization",
+      "newRole": "New Role",
+      "editRole": "Edit Role",
+      "createRole": "Create New Role",
+      "stats": {
+        "total": "Total Roles",
+        "totalDesc": "Configured in system",
+        "system": "System Roles",
+        "systemDesc": "Predefined roles",
+        "custom": "Custom",
+        "customDesc": "Custom roles"
+      },
+      "table": {
+        "title": "All Roles",
+        "description": "Overview of all configured roles and their permissions",
+        "name": "Role Name",
+        "users": "Users",
+        "type": "Type",
+        "lastModified": "Last Modified",
+        "system": "System",
+        "custom": "Custom",
+        "actions": {
+          "viewUsers": "View Users",
+          "edit": "Edit",
+          "clone": "Duplicate",
+          "delete": "Delete"
+        }
+      },
+      "form": {
+        "basicInfo": "Role Data",
+        "basicInfoDesc": "Basic information about the role",
+        "nameLabel": "Role Name",
+        "namePlaceholder": "e.g. Dispatcher, Driver, Manager",
+        "nameMinError": "Role name must be at least 3 characters",
+        "nameMaxError": "Role name cannot exceed 50 characters",
+        "descriptionLabel": "Description",
+        "descriptionPlaceholder": "Describe the role and its responsibilities...",
+        "descriptionMinError": "Description must be at least 10 characters",
+        "descriptionMaxError": "Description cannot exceed 500 characters",
+        "required": "Required field",
+        "permissions": "Permissions",
+        "permissionsDesc": "Define which actions users with this role can perform",
+        "systemRoleWarning": "System roles cannot be modified.",
+        "cancel": "Cancel",
+        "create": "Create",
+        "update": "Update",
+        "saving": "Saving..."
+      },
+      "permissions": {
+        "resource": "Resource",
+        "all": "All",
+        "actions": {
+          "create": "Create",
+          "read": "Read",
+          "update": "Update",
+          "delete": "Delete",
+          "import": "Import",
+          "export": "Export",
+          "print": "Print"
+        },
+        "resources": {
+          "routes": "Routes",
+          "vehicles": "Vehicles",
+          "drivers": "Drivers",
+          "orders": "Orders",
+          "invoices": "Invoices",
+          "reports": "Reports",
+          "planning": "Planning",
+          "analytics": "Analytics",
+          "compliance": "Compliance",
+          "settings": "Settings",
+          "users": "Users",
+          "roles": "Roles"
+        }
+      },
+      "delete": {
+        "title": "Delete Role?",
+        "description": "Are you sure you want to delete the role \"{name}\"? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "clone": {
+        "title": "Duplicate Role",
+        "description": "Create a copy of \"{name}\" with the same permissions",
+        "nameLabel": "New role name",
+        "namePlaceholder": "Enter name...",
+        "cancel": "Cancel",
+        "confirm": "Duplicate"
+      },
+      "viewUsers": {
+        "title": "Users with Role: {name}",
+        "description": "{count} users have this role assigned",
+        "emptyMessage": "User overview will be added in a future version."
+      },
+      "messages": {
+        "createSuccess": "Role created successfully",
+        "createSuccessDesc": "The role \"{name}\" has been created.",
+        "createError": "Failed to create role",
+        "updateSuccess": "Role updated successfully",
+        "updateSuccessDesc": "The role \"{name}\" has been updated.",
+        "updateError": "Failed to update role",
+        "deleteSuccess": "Role deleted successfully",
+        "deleteSuccessDesc": "The role has been removed from the system.",
+        "deleteError": "Failed to delete role",
+        "cloneSuccess": "Role cloned successfully",
+        "cloneSuccessDesc": "The role \"{name}\" has been created.",
+        "cloneError": "Failed to clone role",
+        "assignSuccess": "Role assigned successfully",
+        "assignSuccessDesc": "The role has been assigned to the user.",
+        "assignError": "Failed to assign role",
+        "notFound": "Role not found",
+        "notFoundDesc": "The requested role could not be found.",
+        "backToList": "Back to overview"
+      }
+    },
+    "users": {
+      "title": "User Management",
+      "subtitle": "Manage users and their permissions",
+      "stats": {
+        "total": "Total Users",
+        "active": "Active Users",
+        "inactive": "Inactive Users",
+        "admins": "Administrators",
+        "drivers": "Drivers"
+      },
+      "table": {
+        "title": "All Users",
+        "description": "Overview of all users and their roles",
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "status": "Status",
+        "lastLogin": "Last Login",
+        "actions": "Actions",
+        "neverLoggedIn": "Never",
+        "loading": "Loading..."
+      },
+      "search": {
+        "placeholder": "Search users..."
+      },
+      "filters": {
+        "role": "Role",
+        "allRoles": "All Roles",
+        "status": "Status",
+        "allStatus": "All Status"
+      },
+      "bulkActions": {
+        "selected": "{count} selected",
+        "activate": "Activate",
+        "deactivate": "Deactivate"
+      },
+      "actions": {
+        "addUser": "Add User",
+        "openMenu": "Open menu",
+        "title": "Actions",
+        "edit": "Edit User",
+        "deactivate": "Deactivate",
+        "activate": "Activate",
+        "resetPassword": "Reset Password",
+        "delete": "Delete",
+        "deleteConfirm": "Are you sure you want to delete this user?",
+        "deactivateSuccess": "User deactivated successfully",
+        "activateSuccess": "User activated successfully",
+        "passwordResetSuccess": "Password reset email sent",
+        "deleteSuccess": "User deleted successfully",
+        "error": "An error occurred"
+      },
+      "roles": {
+        "admin": "Administrator",
+        "dispatcher": "Dispatcher",
+        "manager": "Manager",
+        "driver": "Driver",
+        "viewer": "Viewer"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "pending": "Pending"
+      },
+      "messages": {
+        "roleAssigned": "Role assigned successfully",
+        "roleAssignFailed": "Failed to assign role",
+        "bulk": {
+          "activated": "{count} users activated",
+          "deactivated": "{count} users deactivated",
+          "error": "Bulk action failed"
+        }
+      },
+      "roleDialog": {
+        "title": "Assign Role",
+        "description": "Change the user's role and permissions",
+        "fields": {
+          "user": "User",
+          "email": "Email",
+          "currentRole": "Current Role",
+          "newRole": "New Role"
+        },
+        "roles": {
+          "admin": "Administrator",
+          "dispatcher": "Dispatcher",
+          "driver": "Driver",
+          "viewer": "Viewer",
+          "manager": "Manager"
+        },
+        "roleDescriptions": {
+          "admin": "Full system access",
+          "dispatcher": "Manage routes and assignments",
+          "driver": "View and update assigned routes",
+          "viewer": "Read-only access",
+          "manager": "Team management access"
+        },
+        "buttons": {
+          "cancel": "Cancel",
+          "assign": "Assign Role",
+          "assigning": "Assigning..."
+        },
+        "success": "Role assigned successfully!"
+      },
+      "new": {
+        "title": "Create New User",
+        "subtitle": "Add a new user to the system",
+        "info": {
+          "title": "Important Notes",
+          "description": "When creating a new user, please note:",
+          "point1": "The user will receive an email with login credentials",
+          "point2": "The role determines system access permissions",
+          "point3": "The account can be deactivated at any time"
+        }
+      },
+      "form": {
+        "createTitle": "Create User",
+        "createDescription": "Enter the information for the new user",
+        "editTitle": "Edit User",
+        "editDescription": "Update the user information",
+        "sections": {
+          "personal": "Personal Information",
+          "rolePermissions": "Role & Permissions",
+          "status": "Account Status"
+        },
+        "fields": {
+          "firstName": "First Name",
+          "lastName": "Last Name",
+          "email": "Email",
+          "phone": "Phone",
+          "role": "Role",
+          "activeStatus": "Account Active"
+        },
+        "placeholders": {
+          "firstName": "John",
+          "lastName": "Doe",
+          "email": "john.doe@example.com",
+          "phone": "+1 234 567 890",
+          "role": "Select role..."
+        },
+        "validation": {
+          "firstNameRequired": "First name is required",
+          "lastNameRequired": "Last name is required",
+          "emailRequired": "Email is required",
+          "emailInvalid": "Invalid email address"
+        },
+        "roles": {
+          "admin": "Administrator",
+          "dispatcher": "Dispatcher",
+          "driver": "Driver",
+          "viewer": "Viewer"
+        },
+        "roleDescriptions": {
+          "admin": "Full system access",
+          "dispatcher": "Manage routes and assignments",
+          "driver": "View assigned routes",
+          "viewer": "Read-only access"
+        },
+        "rolePermissions": {
+          "title": "This role includes the following permissions:",
+          "admin": {
+            "1": "Full access to all features",
+            "2": "User management and role assignment",
+            "3": "System configuration and settings"
+          },
+          "dispatcher": {
+            "1": "Plan and assign routes",
+            "2": "Manage vehicles and drivers",
+            "3": "Edit and monitor orders"
+          },
+          "driver": {
+            "1": "View assigned routes",
+            "2": "Update status and location",
+            "3": "Mark deliveries as completed"
+          },
+          "viewer": {
+            "1": "Read-only access to routes and orders",
+            "2": "No editing permissions"
+          }
+        },
+        "statusHelp": {
+          "active": "The user can log in and use the system",
+          "inactive": "The user cannot log in"
+        },
+        "buttons": {
+          "create": "Create User",
+          "update": "Update User",
+          "cancel": "Cancel",
+          "saving": "Saving..."
+        }
+      },
+      "table": {
+        "noResults": "No users found"
+      },
+      "pagination": {
+        "showing": "Showing {from} to {to} of {total} users",
+        "previous": "Previous",
+        "next": "Next"
+      }
+    }
+  },
+  "masterdata": {
+    "title": "Master Data",
+    "description": "Manage vehicles, drivers, locations and other master data"
+  }
+}

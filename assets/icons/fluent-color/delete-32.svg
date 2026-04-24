@@ -1,0 +1,21 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M13 6C13 5.44772 13.4477 5 14 5H18C18.5523 5 19 5.44772 19 6V7H13V6Z" fill="url(#paint0_linear_delete)"/>
+  <path d="M9 9C9 8.44772 9.44772 8 10 8H22C22.5523 8 23 8.44772 23 9V10C23 10.5523 22.5523 11 22 11H10C9.44772 11 9 10.5523 9 10V9Z" fill="url(#paint1_linear_delete)"/>
+  <path d="M10 12H22V25C22 26.1046 21.1046 27 20 27H12C10.8954 27 10 26.1046 10 25V12Z" fill="url(#paint2_linear_delete)"/>
+  <rect x="13" y="15" width="2" height="8" rx="1" fill="#FFFFFF" opacity="0.7"/>
+  <rect x="17" y="15" width="2" height="8" rx="1" fill="#FFFFFF" opacity="0.7"/>
+  <defs>
+    <linearGradient id="paint0_linear_delete" x1="13" y1="5" x2="19" y2="7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D13438"/>
+      <stop offset="1" stop-color="#A4262C"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear_delete" x1="9" y1="8" x2="23" y2="11" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D13438"/>
+      <stop offset="1" stop-color="#A4262C"/>
+    </linearGradient>
+    <linearGradient id="paint2_linear_delete" x1="10" y1="12" x2="22" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E74856"/>
+      <stop offset="1" stop-color="#D13438"/>
+    </linearGradient>
+  </defs>
+</svg>
